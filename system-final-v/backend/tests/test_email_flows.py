@@ -107,8 +107,8 @@ def test_reserved_addresses_are_never_sent(client):
 def polar(monkeypatch):
     cfg = SimpleNamespace(polar_env="sandbox", polar_access_token="polar_oat_test",
                           polar_webhook_secret=SECRET, billing_email="billing@esap.ai",
-                          billing_success_url="https://care.esap.ai/billing/success",
-                          billing_return_url="https://care.esap.ai/pricing")
+                          billing_success_url="https://rasdiya.health/billing/success",
+                          billing_return_url="https://rasdiya.health/pricing")
     monkeypatch.setattr(billing, "settings", lambda: cfg)
     return cfg
 
@@ -276,7 +276,7 @@ def test_public_url_defaults_to_the_live_site_once_mail_is_real(monkeypatch):
     from app.config import Settings
     monkeypatch.delenv("ESAP_PUBLIC_URL", raising=False)
     monkeypatch.setenv("ESAP_SMTP_HOST", "smtp.example.net")
-    assert Settings().public_url == "https://care.esap.ai"
+    assert Settings().public_url == "https://rasdiya.health"
     monkeypatch.delenv("ESAP_SMTP_HOST")
     assert Settings().public_url.startswith("http://localhost")
 

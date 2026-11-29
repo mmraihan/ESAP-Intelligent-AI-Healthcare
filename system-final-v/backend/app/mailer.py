@@ -49,7 +49,7 @@ def deliverable(email: str | None) -> bool:
 def _site() -> str:
     """The website host for the footer, from ESAP_PUBLIC_URL (e.g. rasdiya.health)."""
     url = settings().public_url
-    return url.split("://", 1)[-1].split("/", 1)[0] or "care.esap.ai"
+    return url.split("://", 1)[-1].split("/", 1)[0] or "rasdiya.health"
 
 
 def _footer(reply_to: str, lang: str = "en") -> str:

@@ -78,7 +78,7 @@ class Settings:
     #: point at localhost, so the default is then the live site.
     public_url: str = field(default_factory=lambda: os.environ.get(
         "ESAP_PUBLIC_URL",
-        "https://care.esap.ai" if os.environ.get("ESAP_SMTP_HOST") else "http://localhost:5175").rstrip("/"))
+        "https://rasdiya.health" if os.environ.get("ESAP_SMTP_HOST") else "http://localhost:5175").rstrip("/"))
     #: Session cookie. HttpOnly always; Secure and SameSite=None over HTTPS so a
     #: website on another host can still send it (QA issue 13).
     cookie_name: str = field(default_factory=lambda: os.environ.get("ESAP_COOKIE_NAME", "esap_session"))
@@ -121,9 +121,9 @@ class Settings:
     polar_webhook_secret: str | None = field(default_factory=lambda: os.environ.get("POLAR_WEBHOOK_SECRET") or None)
     #: Where the browser lands after checkout. Polar fills {CHECKOUT_ID}.
     billing_success_url: str = field(default_factory=lambda: os.environ.get(
-        "BILLING_SUCCESS_URL", "https://care.esap.ai/billing/success?checkout_id={CHECKOUT_ID}"))
+        "BILLING_SUCCESS_URL", "https://rasdiya.health/billing/success?checkout_id={CHECKOUT_ID}"))
     billing_return_url: str = field(default_factory=lambda: os.environ.get(
-        "BILLING_RETURN_URL", "https://care.esap.ai/pricing"))
+        "BILLING_RETURN_URL", "https://rasdiya.health/pricing"))
 
     @property
     def uses_postgres(self) -> bool:
