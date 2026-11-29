@@ -16,10 +16,10 @@ chapter with the details.
 ```mermaid
 flowchart LR
     subgraph Browser["Browser (http://localhost:5175)"]
-        UI["ESAP web app<br/>4 surfaces: clinical · admin · ops · patient<br/>+ intake assistant chat"]
+        UI["Rasdiya web app<br/>4 surfaces: clinical · admin · ops · patient<br/>+ intake assistant chat"]
     end
 
-    subgraph Server["ESAP server (http://localhost:8000)"]
+    subgraph Server["Rasdiya server (http://localhost:8000)"]
         API["API<br/>checks every request against<br/>the role permission rules"]
         MODELS["Five models M-01 to M-05<br/>(real mode: trained files<br/>stub mode: stand-in)"]
         AUDIT["Audit log"]
@@ -90,11 +90,11 @@ flowchart TB
 
 ```mermaid
 sequenceDiagram
-    actor Ops as Super-Admin (ESAP)
+    actor Ops as Super-Admin (Rasdiya)
     actor HA as Hospital Admin
     actor IT as IT Admin
     actor Staff as New staff member
-    participant S as ESAP server
+    participant S as Rasdiya server
 
     Ops->>S: Provisioning wizard → Create tenant
     S-->>HA: Invite link for the first administrator
@@ -160,7 +160,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     actor N as Nurse / Case Manager / Pharmacist
-    participant S as ESAP server
+    participant S as Rasdiya server
     actor Dr as Attending
 
     N->>S: Escalate (patient card or Results page)
@@ -216,7 +216,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     actor Pt as Patient (own account)
-    participant S as ESAP server
+    participant S as Rasdiya server
     actor Dr as Attending / Resident / NP/PA
 
     Pt->>S: Care team → Connect with a hospital<br/>hospital · age · sex · reason
@@ -233,7 +233,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     actor Pt as Patient
-    participant S as ESAP server
+    participant S as Rasdiya server
     actor Carer as Carer
 
     Pt->>S: Family access → Add someone → Send invitation
@@ -270,7 +270,7 @@ person must always decide. How far transfers can reach depends on the hospital's
 ```mermaid
 sequenceDiagram
     actor Op as Super-Admin
-    participant S as ESAP server
+    participant S as Rasdiya server
     actor Op2 as A second operator
 
     Op->>S: Break-glass → Request access<br/>one patient · reason · ticket · duration

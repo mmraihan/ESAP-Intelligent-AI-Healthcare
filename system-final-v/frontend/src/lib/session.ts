@@ -120,7 +120,7 @@ export const useSession = create<SessionState>((set, get) => ({
       await hydrateFromApi();
     } catch (error) {
       const message =
-        error instanceof ApiError ? error.message : "Could not reach the ESAP API.";
+        error instanceof ApiError ? error.message : "Could not reach the Rasdiya API.";
       set({ pending: false, error: message });
       throw error;
     }

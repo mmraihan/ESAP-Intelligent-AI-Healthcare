@@ -139,13 +139,13 @@ export function AdminRoles() {
       <div className="split">
         <Card
           title="Local job titles"
-          subtitle="How your titles resolve to an ESAP role"
-          footnote="Required groundwork for a SMART-on-FHIR launch: the EHR sends a PractitionerRole code, and this table is what turns it into an ESAP role without a human in the loop."
+          subtitle="How your titles resolve to a Rasdiya role"
+          footnote="Required groundwork for a SMART-on-FHIR launch: the EHR sends a PractitionerRole code, and this table is what turns it into a Rasdiya role without a human in the loop."
           padded={false}
         >
           <div className="scroll-x">
             <table className="data-table">
-              <thead><tr><th>Your title</th><th>ESAP role</th><th className="col-secondary">HL7 PractitionerRole</th><th style={{ textAlign: "right" }}>People</th></tr></thead>
+              <thead><tr><th>Your title</th><th>Rasdiya role</th><th className="col-secondary">HL7 PractitionerRole</th><th style={{ textAlign: "right" }}>People</th></tr></thead>
               <tbody>
                 {titleMap().map((t) => (
                   <tr key={t.local}>
@@ -231,7 +231,7 @@ export function AdminRoles() {
         open={mapOpen}
         onClose={() => setMapOpen(false)}
         title="Map a job title"
-        subtitle="Resolve one of your titles to an ESAP role so new starters provision automatically"
+        subtitle="Resolve one of your titles to a Rasdiya role so new starters provision automatically"
         footer={
           <>
             <Button onClick={() => setMapOpen(false)}>Cancel</Button>
@@ -243,7 +243,7 @@ export function AdminRoles() {
           <Field label="Your job title" required hint="Exactly as it appears in your HR system or identity provider.">
             <TextInput placeholder="Senior Clinical Fellow" value={mapping.title} onChange={(e) => setMapping({ ...mapping, title: e.currentTarget.value })} />
           </Field>
-          <Field label="ESAP role" required>
+          <Field label="Rasdiya role" required>
             <Select value={mapping.role} onChange={(e) => setMapping({ ...mapping, role: e.currentTarget.value as RoleCode })}>
               {mappableRoles.map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}
             </Select>

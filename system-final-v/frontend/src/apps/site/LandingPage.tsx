@@ -142,7 +142,7 @@ const AUDIENCES = [
 ];
 
 const FAQ = [
-  { q: "Does ESAP diagnose?", a: "No. It is clinical decision support. It estimates, shows its reasoning and its limits, and a qualified clinician reviews every estimate and makes the call." },
+  { q: "Does Rasdiya diagnose?", a: "No. It is clinical decision support. It estimates, shows its reasoning and its limits, and a qualified clinician reviews every estimate and makes the call." },
   { q: "Why only data from admission?", a: "Because a prediction that needs the whole stay arrives too late to change anything. Every input is cut at t₀, the admission time, and the training data was cut the same way." },
   { q: "What does “calibrated” mean here?", a: "Of the cases called 30%, close to 30% had the outcome. When a specific case has too little input for that to hold, the calibration badge is suppressed rather than qualified." },
   { q: "Are race or insurance used by the models?", a: "Never as inputs. They are recorded only so that performance can be reported by subgroup on the fairness panel." },
@@ -372,7 +372,7 @@ function HeroDashboard() {
             <aside className="au-win-side">
               <span className="au-win-brand">
                 <BrandMark size={22} withWordmark={false} />
-                <span><strong>ESAP</strong><small>{t("Clinical AI")}</small></span>
+                <span><strong>Rasdiya</strong><small>{t("Clinical AI")}</small></span>
               </span>
               <span className="au-win-item is-on"><UserIcon size={13} /> {t("Overview")}</span>
               <span className="au-win-item"><ChartIcon size={13} /> {t("Predictions")}</span>
@@ -573,7 +573,7 @@ export function LandingPage() {
               </span>
             </h2>
             <p className="au-lede au-rise" style={{ "--i": 3 } as CSSProperties}>
-              {t("ESAP reads what is known at admission and estimates what is likely already present, how the stay is likely to go and how long it is likely to last — with the reasoning attached, the calibration stated and the limits printed on the same card as the number.")}
+              {t("Rasdiya reads what is known at admission and estimates what is likely already present, how the stay is likely to go and how long it is likely to last — with the reasoning attached, the calibration stated and the limits printed on the same card as the number.")}
             </p>
             <div className="au-cta-row au-rise" style={{ "--i": 4 } as CSSProperties}>
               <Magnetic>
@@ -601,7 +601,7 @@ export function LandingPage() {
             <span className="au-kicker">{t("The impact")}</span>
             <h2 className="au-h2">{em("Better insights. **Better decisions.**")}</h2>
             <p className="au-lede">
-              {t("ESAP puts what is likely ahead next to the evidence behind it — so a clinician can plan sooner, with the limits in view.")}
+              {t("Rasdiya puts what is likely ahead next to the evidence behind it — so a clinician can plan sooner, with the limits in view.")}
             </p>
           </div>
           <div className="au-impact-grid">
@@ -709,7 +709,7 @@ export function LandingPage() {
             <Eyebrow n="06">{t("Review")}</Eyebrow>
             <h2 className="au-h2">{em("A clinician **makes the call.**")}</h2>
             <p className="au-lede">
-              {t("ESAP is decision support, not diagnosis. The number, its drivers and its limits sit on one card; the clinician decides, and the run is recorded. When the input is too thin for a calibrated estimate, the badge is suppressed rather than dressed up.")}
+              {t("Rasdiya is decision support, not diagnosis. The number, its drivers and its limits sit on one card; the clinician decides, and the run is recorded. When the input is too thin for a calibrated estimate, the badge is suppressed rather than dressed up.")}
             </p>
             <Link to="/security" className="au-link">{t("How we stay non-device CDS")} <ArrowRight size={14} className="pub-arrow" /></Link>
           </div>
@@ -753,9 +753,9 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="au-stats" aria-label={t("ESAP at a glance")}>
+      <section className="au-stats" aria-label={t("Rasdiya at a glance")}>
         <div className="au-wrap">
-          <p className="au-kicker au-stats-title" data-au-reveal>{t("ESAP at a glance")}</p>
+          <p className="au-kicker au-stats-title" data-au-reveal>{t("Rasdiya at a glance")}</p>
           <div className="au-stats-row">
             {[
               { n: String(MODELS.length || 5), l: "outcomes estimated at the moment of admission" },

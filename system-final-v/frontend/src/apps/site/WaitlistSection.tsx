@@ -64,7 +64,7 @@ export function WaitlistSection() {
           <span className="waitlist-accent">We&rsquo;ll bring the pilot to you.</span>
         </h2>
         <p className="hero-lede">
-          Tell us who you are and what you would want ESAP to answer at admission. We are onboarding
+          Tell us who you are and what you would want Rasdiya to answer at admission. We are onboarding
           hospitals in small groups, and the waitlist decides who goes next.
         </p>
       </div>
@@ -79,7 +79,7 @@ export function WaitlistSection() {
             frameBorder={0}
             marginHeight={0}
             marginWidth={0}
-            title="ESAP Healthcare waitlist"
+            title="Rasdiya Healthcare waitlist"
             className="waitlist-frame"
           />
         ) : (

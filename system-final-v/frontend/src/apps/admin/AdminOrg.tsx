@@ -120,7 +120,7 @@ export function AdminOrg() {
               </div>
             </Field>
             <p className="muted" style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55 }}>
-              <strong>Logo:</strong> shown in the top bar beside the ESAP mark, never replacing it. Send an SVG
+              <strong>Logo:</strong> shown in the top bar beside the Rasdiya mark, never replacing it. Send an SVG
               or PNG (at least 64px tall) to your account team; it is checked for contrast before it goes live.
             </p>
             <Toggle
@@ -182,7 +182,7 @@ export function AdminOrg() {
 
           <Card title={<span className="row" style={{ gap: 7 }}><GlobeIcon size={16} /> Interop identity</span>}>
             <dl className="kv">
-              <dt>ESAP org ID</dt><dd className="mono">esap:org:st-yves</dd>
+              <dt>Rasdiya org ID</dt><dd className="mono">esap:org:st-yves</dd>
               <dt>QHIN</dt><dd>Connected via CommonHealth QHIN</dd>
               <dt>Directory listing</dt><dd>Published — other organisations can find you</dd>
               <dt>OID</dt><dd className="mono">2.16.840.1.113883.3.9921</dd>

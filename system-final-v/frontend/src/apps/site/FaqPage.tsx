@@ -38,13 +38,13 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   // Product & clinical use
   {
     id: "what-is-esap", cat: "product",
-    q: "What does ESAP Clinical AI actually do?",
-    text: "At the moment a patient is admitted, ESAP Clinical AI estimates five things from what is known at that point: a ranked differential diagnosis, in-hospital mortality, ICU admission, 30-day readmission and length of stay. Each estimate comes with the factors that drove it, its calibration state and its known limitations.",
+    q: "What does Rasdiya actually do?",
+    text: "At the moment a patient is admitted, Rasdiya estimates five things from what is known at that point: a ranked differential diagnosis, in-hospital mortality, ICU admission, 30-day readmission and length of stay. Each estimate comes with the factors that drove it, its calibration state and its known limitations.",
   },
   {
     id: "does-it-diagnose", cat: "product",
-    q: "Does ESAP Clinical AI diagnose patients or tell me what to do?",
-    text: "No. ESAP Clinical AI is clinical decision support. It shows how likely outcomes are and why, so that a qualified clinician can weigh that alongside their own assessment. It never issues an instruction such as \"start antibiotics\", and it never ranks a worklist by risk by default.",
+    q: "Does Rasdiya diagnose patients or tell me what to do?",
+    text: "No. Rasdiya is clinical decision support. It shows how likely outcomes are and why, so that a qualified clinician can weigh that alongside their own assessment. It never issues an instruction such as \"start antibiotics\", and it never ranks a worklist by risk by default.",
   },
   {
     id: "admission-only", cat: "product",
@@ -53,7 +53,7 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   },
   {
     id: "who-is-it-for", cat: "product",
-    q: "Who is ESAP Clinical AI for?",
+    q: "Who is Rasdiya for?",
     text: "Physicians, residents, nurses and case managers in the clinical workspace; hospital administrators and privacy officers in the admin console; and patients and carers in a separate plain-language portal. Each role sees only what it needs.",
   },
   {
@@ -72,7 +72,7 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   {
     id: "calibration", cat: "accuracy",
     q: "What does \"calibrated\" mean, and why does it matter?",
-    text: "A calibrated model's 20% means roughly 20 in 100 similar patients have the outcome. A model can rank patients well and still be badly calibrated, which makes its numbers misleading at the bedside. ESAP Clinical AI shows the calibration state next to every estimate. Placeholder models are always shown as uncalibrated.",
+    text: "A calibrated model's 20% means roughly 20 in 100 similar patients have the outcome. A model can rank patients well and still be badly calibrated, which makes its numbers misleading at the bedside. Rasdiya shows the calibration state next to every estimate. Placeholder models are always shown as uncalibrated.",
   },
   {
     id: "no-estimate", cat: "accuracy",
@@ -99,7 +99,7 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   },
   {
     id: "hipaa-gdpr", cat: "privacy",
-    q: "Is ESAP Clinical AI HIPAA and GDPR compliant?",
+    q: "Is Rasdiya HIPAA and GDPR compliant?",
     text: "No compliance is claimed today. HIPAA, GDPR, Saudi PDPL, SOC 2 and HITRUST are all planned work, and no certification is held. This demo must only be used with synthetic data. See the Security page for what is built and what is planned.",
     a: () => <p>{tl("No compliance is claimed today. HIPAA, GDPR, Saudi PDPL, SOC 2 and HITRUST are all planned work, and no certification is held. This demo must only be used with synthetic data. See the {security} for what is built and what is planned.", { security: <Link to="/security">{t("Security page")}</Link> })}</p>,
   },
@@ -111,8 +111,8 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   },
   {
     id: "who-can-see", cat: "privacy",
-    q: "Can ESAP Clinical AI staff see our patients?",
-    text: "Not by default. ESAP Clinical AI staff have no standing access to health data. Emergency access needs a named patient, a written reason, a ticket and a second approver, it expires automatically, and it is recorded in the platform audit log.",
+    q: "Can ESAP staff see our patients?",
+    text: "Not by default. ESAP staff have no standing access to health data. Emergency access needs a named patient, a written reason, a ticket and a second approver, it expires automatically, and it is recorded in the platform audit log.",
   },
   {
     id: "audit-log", cat: "privacy",
@@ -141,11 +141,11 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   {
     id: "correct-record", cat: "patients",
     q: "How do I see, correct or delete my record?",
-    text: "Your medical record belongs to your hospital, so requests to correct or delete it go to the hospital's privacy officer. Closing your ESAP Clinical AI account stops you signing in, but it does not delete the hospital's record — hospitals are legally required to keep it.",
+    text: "Your medical record belongs to your hospital, so requests to correct or delete it go to the hospital's privacy officer. Closing your Rasdiya account stops you signing in, but it does not delete the hospital's record — hospitals are legally required to keep it.",
   },
   {
     id: "languages", cat: "patients",
-    q: "Is ESAP available in Arabic?",
+    q: "Is Rasdiya available in Arabic?",
     text: "The patient portal, sign-in and this public website are available in English and Arabic, with right-to-left layout. Switch language with the language control at the top of the page. The clinical workspace is in English for now.",
   },
 
@@ -238,7 +238,7 @@ export function FaqPage() {
         <span className="hero-eyebrow"><SparkIcon size={14} /> {t("Frequently asked questions")}</span>
         <h1>{t("Answers, without the sales pitch.")}</h1>
         <p className="hero-lede">
-          {t("What ESAP Clinical AI does and does not do, how far to trust its numbers, and what happens to the data. Can’t find your question? Ask us directly.")}
+          {t("What Rasdiya does and does not do, how far to trust its numbers, and what happens to the data. Can’t find your question? Ask us directly.")}
         </p>
 
         <div className="faq-search" role="search">

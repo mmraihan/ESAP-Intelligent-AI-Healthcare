@@ -196,7 +196,7 @@ function LeadDrawer({ entry, position, onClose, onSaved, onDeleted }: {
     >
       <div className="stack" style={{ gap: 18 }}>
         <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-          <a className="btn btn-primary" href={`mailto:${entry.email}?subject=${encodeURIComponent("ESAP early access")}`}>
+          <a className="btn btn-primary" href={`mailto:${entry.email}?subject=${encodeURIComponent("Rasdiya early access")}`}>
             <MailIcon size={15} /> Email {entry.email}
           </a>
           {entry.phone && <a className="btn" href={`tel:${entry.phone.replace(/[^\d+]/g, "")}`}>Call {entry.phone}</a>}

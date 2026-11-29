@@ -95,7 +95,7 @@ class Settings:
     smtp_port: int = field(default_factory=lambda: int(os.environ.get("ESAP_SMTP_PORT", "587")))
     smtp_user: str | None = field(default_factory=lambda: os.environ.get("ESAP_SMTP_USER") or None)
     smtp_password: str | None = field(default_factory=lambda: os.environ.get("ESAP_SMTP_PASSWORD") or None)
-    mail_from: str = field(default_factory=lambda: os.environ.get("ESAP_MAIL_FROM", "ESAP Clinical AI <no-reply@esap.ai>"))
+    mail_from: str = field(default_factory=lambda: os.environ.get("ESAP_MAIL_FROM", "Rasdiya <no-reply@esap.ai>"))
     #: Where people write back. System mail comes from no-reply@ and carries one
     #: of these as Reply-To: care@ for account help, billing@ for payments.
     support_email: str = field(default_factory=lambda: os.environ.get("ESAP_SUPPORT_EMAIL", "care@esap.ai"))

@@ -150,7 +150,7 @@ The only route from this console to a patient record. The friction is deliberate
 > trail all work.
 
 The request is logged whether or not it is approved, and the hospital's own privacy officer
-can see it. **A hospital can disable ESAP break-glass entirely** in its Org settings.
+can see it. **A hospital can disable Rasdiya break-glass entirely** in its Org settings.
 
 ## 8.7 Platform audit log
 

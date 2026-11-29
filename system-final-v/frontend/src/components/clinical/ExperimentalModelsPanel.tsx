@@ -39,7 +39,7 @@ export function parseTimeline(text: string): { ccsr: string; gap_days: number }[
 }
 
 function message(error: unknown): string {
-  return error instanceof ApiError ? error.message : "Could not reach the ESAP API.";
+  return error instanceof ApiError ? error.message : "Could not reach the Rasdiya API.";
 }
 
 function TowerColumn({ tower }: { tower: ExperimentalTower }) {

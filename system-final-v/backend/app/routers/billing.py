@@ -423,7 +423,7 @@ def _invoice_doc(data: dict, tier: str | None, status: str) -> dict:
         "amountUsd": total,
         "status": status,
         "issuedAt": created,
-        "lines": [{"label": (data.get("product") or {}).get("name") or f"ESAP Clinical AI — {tier}",
+        "lines": [{"label": (data.get("product") or {}).get("name") or f"Rasdiya — {tier}",
                    "qty": f"{seats} beds" if seats else "1", "amountUsd": total}],
         "source": "polar",
         "polarOrderId": data["id"],

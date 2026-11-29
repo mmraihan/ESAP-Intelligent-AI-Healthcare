@@ -40,7 +40,7 @@ export class ApiError extends Error {
 /** Offline / server-down, as distinct from a server that answered with an error. */
 export class NetworkError extends Error {
   constructor(readonly cause: unknown) {
-    super("Could not reach the ESAP API.");
+    super("Could not reach the Rasdiya API.");
     this.name = "NetworkError";
   }
 }

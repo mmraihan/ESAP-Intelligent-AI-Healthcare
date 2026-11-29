@@ -72,7 +72,7 @@ export const AR: Record<string, string> = {
   // --- Roles (role badge and demo switcher) ---------------------------------
   "Super-Admin (Platform)": "المشرف العام (المنصة)",
   "ESAP platform staff. Zero standing access to PHI; cross-tenant reach only through an audited break-glass elevation.":
-    "فريق منصة ESAP. لا يملك أي صلاحية دائمة على المعلومات الصحية؛ الوصول بين المنشآت يتم فقط عبر صلاحية طارئة مؤقتة وخاضعة للتدقيق.",
+    "فريق منصة Rasdiya. لا يملك أي صلاحية دائمة على المعلومات الصحية؛ الوصول بين المنشآت يتم فقط عبر صلاحية طارئة مؤقتة وخاضعة للتدقيق.",
   "Cross-tenant (elevation-gated)": "عبر المنشآت (بصلاحية طارئة فقط)",
   "Hospital Admin": "مدير المستشفى",
   "The hospital contract signatory / CMIO office. Owns roster, units, model display policy and billing.":
@@ -160,8 +160,8 @@ export const AR: Record<string, string> = {
 
   // --- P2 Home ---------------------------------------------------------------
   "Hello, {name}": "مرحبًا، {name}",
-  "You are using ESAP on your own, not linked to a hospital. You can check how you are feeling and produce a summary to take to an appointment.":
-    "أنت تستخدم ESAP بشكل مستقل، دون ارتباط بمستشفى. يمكنك تسجيل ما تشعر به وإعداد ملخص تأخذه معك إلى موعدك.",
+  "You are using Rasdiya on your own, not linked to a hospital. You can check how you are feeling and produce a summary to take to an appointment.":
+    "أنت تستخدم Rasdiya بشكل مستقل، دون ارتباط بمستشفى. يمكنك تسجيل ما تشعر به وإعداد ملخص تأخذه معك إلى موعدك.",
   "Everything your care team has shared with you, and the things you can do here.":
     "كل ما شاركه فريق رعايتك معك، والأشياء التي يمكنك القيام بها هنا.",
   "You are currently an inpatient at {hospital}": "أنت الآن مريض منوَّم في {hospital}",
@@ -208,8 +208,8 @@ export const AR: Record<string, string> = {
   "Harbour Street Clinic": "عيادة شارع هاربر",
   "Not booked yet. Your case manager will arrange it before you go home.": "لم يُحجز بعد. سيرتّبه مدير حالتك قبل عودتك إلى المنزل.",
   "A note about what this service is": "ملاحظة حول طبيعة هذه الخدمة",
-  "ESAP helps your care team think about your admission by comparing it with many past hospital stays. It does not decide anything. Every decision about your care is made by a person, and anything you see here has been read by one of them first.":
-    "يساعد ESAP فريق رعايتك على دراسة حالتك بمقارنتها بعدد كبير من حالات التنويم السابقة. لا يتخذ أي قرار. كل قرار يخص رعايتك يتخذه إنسان، وكل ما تراه هنا قرأه أحدهم أولًا.",
+  "Rasdiya helps your care team think about your admission by comparing it with many past hospital stays. It does not decide anything. Every decision about your care is made by a person, and anything you see here has been read by one of them first.":
+    "يساعد Rasdiya فريق رعايتك على دراسة حالتك بمقارنتها بعدد كبير من حالات التنويم السابقة. لا يتخذ أي قرار. كل قرار يخص رعايتك يتخذه إنسان، وكل ما تراه هنا قرأه أحدهم أولًا.",
 
   // --- Mock clinical content shown to the patient ----------------------------
   "Your care team reviewed your admission assessment": "راجع فريق رعايتك تقييم دخولك",
@@ -701,12 +701,12 @@ export const AR: Record<string, string> = {
   "Download who has looked at it": "تنزيل قائمة من اطّلع عليه",
   "Both are free, and you do not have to say why you want them.": "كلاهما مجاني، ولست مضطرًا لذكر سبب طلبهما.",
   "Closing your account": "إغلاق حسابك",
-  "Closing your ESAP account stops you signing in here. It does not delete your hospital medical record — hospitals are legally required to keep that, and it stays with them under their own rules. If you want your hospital record deleted, or a part of it corrected, that is a conversation with the hospital’s privacy officer.":
-    "إغلاق حسابك في ESAP يمنعك من تسجيل الدخول هنا، لكنه لا يحذف سجلك الطبي في المستشفى، فالمستشفيات ملزمة قانونًا بالاحتفاظ به وفق أنظمتها. إذا أردت حذف سجلك في المستشفى أو تصحيح جزء منه، فتواصل مع مسؤول الخصوصية في المستشفى.",
+  "Closing your Rasdiya account stops you signing in here. It does not delete your hospital medical record — hospitals are legally required to keep that, and it stays with them under their own rules. If you want your hospital record deleted, or a part of it corrected, that is a conversation with the hospital’s privacy officer.":
+    "إغلاق حسابك في Rasdiya يمنعك من تسجيل الدخول هنا، لكنه لا يحذف سجلك الطبي في المستشفى، فالمستشفيات ملزمة قانونًا بالاحتفاظ به وفق أنظمتها. إذا أردت حذف سجلك في المستشفى أو تصحيح جزء منه، فتواصل مع مسؤول الخصوصية في المستشفى.",
   "Close my account": "إغلاق حسابي",
   "Theme": "المظهر",
   "Account closure requested": "طُلب إغلاق الحساب",
-  "Close your ESAP account": "إغلاق حسابك في ESAP",
+  "Close your Rasdiya account": "إغلاق حسابك في Rasdiya",
   "CLOSE": "إغلاق",
   "You will no longer be able to sign in here.": "لن تتمكن بعد الآن من تسجيل الدخول هنا.",
   "Your hospital medical record is NOT deleted — hospitals must keep it by law.": "لن يُحذف سجلك الطبي في المستشفى، فالمستشفيات ملزمة قانونًا بالاحتفاظ به.",
@@ -723,7 +723,7 @@ export const AR: Record<string, string> = {
   "the API is not reachable, so nothing can be loaded or saved.": "لا يمكن الوصول إلى واجهة البرمجة، لذا لا يمكن تحميل أي شيء أو حفظه.",
   "Could not sign in": "تعذّر تسجيل الدخول",
   "Use your hospital account. If you do not have one, your administrator invites you — ESAP does not create clinical accounts directly.":
-    "استخدم حساب المستشفى. إذا لم يكن لديك حساب، فسيرسل لك المسؤول دعوة، إذ لا ينشئ ESAP الحسابات السريرية مباشرة.",
+    "استخدم حساب المستشفى. إذا لم يكن لديك حساب، فسيرسل لك المسؤول دعوة، إذ لا ينشئ Rasdiya الحسابات السريرية مباشرة.",
   "Continue with hospital single sign-on": "المتابعة عبر الدخول الموحّد للمستشفى",
   "Explore the demo as an attending physician": "استكشاف العرض التجريبي كطبيب معالج",
   "Use a different account": "استخدام حساب آخر",
@@ -903,7 +903,7 @@ export const AR: Record<string, string> = {
   "Your message": "رسالتك",
   "Your question": "سؤالك",
   "Your team treats this as urgent: it may be someone else's record.": "يتعامل فريقك مع هذا بوصفه عاجلًا: قد يكون سجل شخص آخر.",
-  "Could not reach the ESAP API.": "تعذّر الوصول إلى واجهة ESAP.",
+  "Could not reach the Rasdiya API.": "تعذّر الوصول إلى واجهة Rasdiya.",
   "Something went wrong.": "حدث خطأ ما.",
   "Your whole record has been downloaded": "تم تنزيل سجلك الكامل",
   "Nothing yet. When a hospital looks after you and shares your record here, your appointments and results will appear in this list.": "لا شيء بعد. عندما يعتني بك مستشفى ويشارك سجلك هنا، ستظهر مواعيدك ونتائجك في هذه القائمة.",
@@ -983,7 +983,7 @@ export const AR: Record<string, string> = {
   "Forgot password?": "نسيت كلمة المرور؟",
   "Caps Lock is on": "مفتاح الأحرف الكبيرة مفعّل",
   "Hospital single sign-on is not connected in this build yet.": "تسجيل الدخول الموحّد للمستشفى غير متصل في هذه النسخة بعد.",
-  "New to ESAP?": "جديد على ESAP؟",
+  "New to Rasdiya?": "جديد على Rasdiya؟",
   "Solo clinician": "طبيب مستقل",
   "Solo practice": "عيادة مستقلة",
   "Individual accounts, each with its own patients. For checking that one practice can't see another's.": "حسابات فردية، لكل منها مرضاه. للتحقق من أن أي عيادة لا ترى مرضى عيادة أخرى.",
@@ -1030,7 +1030,7 @@ export const AR: Record<string, string> = {
   // --- QA P2/P3 fixes ---------------------------------------------------
   "Saved to your account. You are not connected to a hospital yet, so no care team has received it.": "حُفظ في حسابك. أنت غير مرتبط بمستشفى بعد، لذلك لم يستلمه أي فريق رعاية.",
   "You are not connected to a hospital yet, so this went to ESAP support instead of a care team. They will reply to you here.": "أنت غير مرتبط بمستشفى بعد، لذلك أُرسل هذا إلى دعم ESAP بدلًا من فريق رعاية. سيردّون عليك هنا.",
-  "**A structured file** — everything we hold about you in one JSON file: your record, what you told us in your forms, your requests, your consent choices and who looked at your record. It is ESAP’s own layout, not yet the FHIR standard, so another hospital may need help importing it.": "**ملف منظَّم** — كل ما نحتفظ به عنك في ملف JSON واحد: سجلك، وما أخبرتنا به في نماذجك، وطلباتك، وخياراتك بشأن الموافقة، ومن اطّلع على سجلك. وهو بتنسيق ESAP الخاص وليس بمعيار FHIR بعد، لذا قد يحتاج مستشفى آخر إلى مساعدة لاستيراده.",
+  "**A structured file** — everything we hold about you in one JSON file: your record, what you told us in your forms, your requests, your consent choices and who looked at your record. It is Rasdiya’s own layout, not yet the FHIR standard, so another hospital may need help importing it.": "**ملف منظَّم** — كل ما نحتفظ به عنك في ملف JSON واحد: سجلك، وما أخبرتنا به في نماذجك، وطلباتك، وخياراتك بشأن الموافقة، ومن اطّلع على سجلك. وهو بتنسيق Rasdiya الخاص وليس بمعيار FHIR بعد، لذا قد يحتاج مستشفى آخر إلى مساعدة لاستيراده.",
   "Not captured — add these by hand if they matter": "لم تُسجَّل — أضفها يدويًا إن كانت مهمة",
   "{n} values above were not captured and will not be in this assessment.": "لم تُسجَّل {n} من القيم أعلاه، ولن تدخل في هذا التقييم.",
   "Run without them": "شغّل التقييم بدونها",
@@ -1055,7 +1055,7 @@ export const AR: Record<string, string> = {
   "Choose a hospital": "اختر مستشفى",
   "Which app?": "أي تطبيق؟",
   "Their email address": "عنوان بريده الإلكتروني",
-  "Your ESAP account is closed": "تم إغلاق حسابك في ESAP",
+  "Your Rasdiya account is closed": "تم إغلاق حسابك في Rasdiya",
   "To change your name or email, send a request from Help & support. If a hospital treats you, it has to match your hospital record.": "لتغيير اسمك أو بريدك الإلكتروني، أرسل طلبًا من «المساعدة والدعم». إذا كان مستشفى يعالجك، فيجب أن يطابق سجلك في المستشفى.",
   "Your sign-in, your form answers and your settings are deleted, and you will no longer be able to sign in here.": "تُحذف بيانات دخولك وإجاباتك في النماذج وإعداداتك، ولن تتمكن بعد ذلك من تسجيل الدخول هنا.",
   "Saved. You said yes.": "تم الحفظ. لقد وافقت.",
@@ -1135,7 +1135,7 @@ export const AR: Record<string, string> = {
   "Waitlist": "قائمة الانتظار",
   "FAQ": "الأسئلة الشائعة",
   "Try it free": "جرّبه مجانًا",
-  "ESAP is clinical decision support. It does not diagnose, and it does not make treatment decisions. A qualified clinician reviews every estimate independently.": "ESAP أداة لدعم القرار السريري. لا تشخّص ولا تتخذ قرارات العلاج، ويراجع طبيب مؤهل كل تقدير بشكل مستقل.",
+  "Rasdiya is clinical decision support. It does not diagnose, and it does not make treatment decisions. A qualified clinician reviews every estimate independently.": "Rasdiya أداة لدعم القرار السريري. لا تشخّص ولا تتخذ قرارات العلاج، ويراجع طبيب مؤهل كل تقدير بشكل مستقل.",
   "For clinicians": "للأطباء",
   "For patients": "للمرضى",
   "Help": "المساعدة",

@@ -2,7 +2,7 @@
 
 [← Manual index](README.md)
 
-Three hospital roles that watch over ESAP rather than use it on patients. All three work in
+Three hospital roles that watch over Rasdiya rather than use it on patients. All three work in
 the hospital admin console, and none of them can open a chart or run a model.
 
 | Role | Home screen | Main screens | Exports |
@@ -48,7 +48,7 @@ as an assessment, which is the usual cause) → **Invoices** → open the invoic
 
 ## 7.1 Audit log (Privacy Officer home)
 
-Every access, every action and every denial for this hospital, including anything ESAP's own
+Every access, every action and every denial for this hospital, including anything Rasdiya's own
 staff did here under emergency access. It is append-only.
 
 - **Tiles:** Events (30 days) · **Access denied** (someone tried to open something outside
@@ -68,7 +68,7 @@ staff did here under emergency access. It is append-only.
 
 ## 7.2 Fairness audit (Privacy Officer and QI Auditor)
 
-The **only** screen in ESAP where race, insurance and marital status appear. They are never
+The **only** screen in Rasdiya where race, insurance and marital status appear. They are never
 model inputs; they are recorded so this screen can check the models perform evenly.
 
 - If no subgroup evaluation has been run yet, a banner says so and the charts are empty.
@@ -91,7 +91,7 @@ model inputs; they are recorded so this screen can check the models perform even
 
 ## 7.3 Usage & outcomes (QI Auditor home)
 
-Whether people are using ESAP, and whether it is still working.
+Whether people are using Rasdiya, and whether it is still working.
 
 - **Export report**, and a **12 weeks / 16 weeks** window.
 - **Tiles:** Assessments · Active clinicians · **Acknowledged within 24 h** · Calibration error

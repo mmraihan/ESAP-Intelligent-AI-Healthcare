@@ -25,10 +25,10 @@ export const VERSION = { en: "Draft 1.0", ar: "مسودة 1.0" };
 
 const PRIVACY_EN: LegalText = {
   eyebrow: "Privacy Policy",
-  title: "How ESAP Clinical AI handles personal and health data.",
+  title: "How Rasdiya handles personal and health data.",
   lede: "What we collect, why, who can see it, where it is kept, and how to use your rights under the Saudi Personal Data Protection Law.",
   summary: [
-    "When a hospital uses ESAP, the hospital decides how your data is used (it is the controller). ESAP processes it on the hospital's instructions.",
+    "When a hospital uses Rasdiya, the hospital decides how your data is used (it is the controller). ESAP processes it on the hospital's instructions.",
     "Health data is sensitive personal data under the Saudi PDPL. We never sell it, and we never use it for advertising.",
     "This demonstration is not hosted in Saudi Arabia and must only be used with synthetic data. Real patient data will be hosted in the Kingdom.",
     "Race, insurance and marital status are never model inputs. They are used only to check the models are fair.",
@@ -39,15 +39,15 @@ const PRIVACY_EN: LegalText = {
       id: "who-we-are",
       title: "Who we are and what this covers",
       blocks: [
-        { p: "ESAP Clinical AI (\"ESAP\", \"we\") is clinical decision-support software. It gives clinicians estimates at the time a patient is admitted to hospital. It does not diagnose and does not make treatment decisions." },
-        { p: "This policy covers the ESAP website, the clinician and administrator workspaces, and the patient portal." },
+        { p: "Rasdiya (\"Rasdiya\", \"we\") is clinical decision-support software. It gives clinicians estimates at the time a patient is admitted to hospital. It does not diagnose and does not make treatment decisions." },
+        { p: "This policy covers the Rasdiya website, the clinician and administrator workspaces, and the patient portal." },
       ],
     },
     {
       id: "roles",
       title: "Who is responsible for your data",
       blocks: [
-        { p: "When a hospital uses ESAP, the hospital is the controller of your personal data and ESAP is its processor. We act only on the hospital's documented instructions, under a data processing agreement." },
+        { p: "When a hospital uses Rasdiya, the hospital is the controller of your personal data and ESAP is its processor. We act only on the hospital's documented instructions, under a data processing agreement." },
         { p: "When you open an individual account yourself (a solo clinician or a patient without a hospital), ESAP is the controller of the data in that account." },
       ],
     },
@@ -56,7 +56,7 @@ const PRIVACY_EN: LegalText = {
       title: "The law that applies",
       blocks: [
         { p: "In the Kingdom of Saudi Arabia, ESAP follows the Personal Data Protection Law (Royal Decree No. M/19 of 9/2/1443H, as amended by Royal Decree No. M/148 of 5/9/1444H), its Implementing Regulations, and the Regulation on Personal Data Transfer outside the Kingdom. The Saudi Data & AI Authority (SDAIA) is the competent authority." },
-        { p: "Health data is sensitive personal data under the PDPL and gets the stricter protections the law requires. Where a hospital outside Saudi Arabia uses ESAP, its own local law also applies through its agreement with us." },
+        { p: "Health data is sensitive personal data under the PDPL and gets the stricter protections the law requires. Where a hospital outside Saudi Arabia uses Rasdiya, its own local law also applies through its agreement with us." },
       ],
     },
     {
@@ -146,7 +146,7 @@ const PRIVACY_EN: LegalText = {
       id: "breaches",
       title: "If something goes wrong",
       blocks: [
-        { p: "If personal data is exposed, ESAP tells the affected hospital within 24 hours of becoming aware, so the hospital can notify SDAIA within the 72 hours the PDPL requires. People affected are told without undue delay when the breach is likely to harm them." },
+        { p: "If personal data is exposed, Rasdiya tells the affected hospital within 24 hours of becoming aware, so the hospital can notify SDAIA within the 72 hours the PDPL requires. People affected are told without undue delay when the breach is likely to harm them." },
       ],
     },
     {
@@ -182,10 +182,10 @@ const PRIVACY_EN: LegalText = {
 
 const PRIVACY_AR: LegalText = {
   eyebrow: "سياسة الخصوصية",
-  title: "كيف تتعامل ESAP Clinical AI مع البيانات الشخصية والصحية.",
+  title: "كيف تتعامل Rasdiya مع البيانات الشخصية والصحية.",
   lede: "ما الذي نجمعه، ولماذا، ومن يمكنه رؤيته، وأين يُحفظ، وكيف تمارس حقوقك بموجب نظام حماية البيانات الشخصية في المملكة العربية السعودية.",
   summary: [
-    "عندما يستخدم مستشفى ESAP، يحدد المستشفى كيفية استخدام بياناتك (فهو جهة التحكم)، وتعالجها ESAP وفق تعليماته.",
+    "عندما يستخدم مستشفى Rasdiya، يحدد المستشفى كيفية استخدام بياناتك (فهو جهة التحكم)، وتعالجها ESAP وفق تعليماته.",
     "البيانات الصحية بيانات شخصية حساسة بموجب نظام حماية البيانات الشخصية. لا نبيعها أبدًا، ولا نستخدمها في الإعلانات.",
     "هذا الإصدار التجريبي غير مستضاف في المملكة العربية السعودية، ويجب ألا يُستخدم إلا ببيانات اصطناعية. ستُستضاف بيانات المرضى الحقيقية داخل المملكة.",
     "العِرق والتأمين والحالة الاجتماعية ليست مدخلات للنماذج أبدًا، وتُستخدم فقط للتحقق من عدالة النماذج.",
@@ -196,15 +196,15 @@ const PRIVACY_AR: LegalText = {
       id: "who-we-are",
       title: "من نحن وما الذي تشمله هذه السياسة",
       blocks: [
-        { p: "ESAP Clinical AI (\"ESAP\" أو \"نحن\") برنامج لدعم القرار السريري، يقدّم للأطباء تقديرات وقت دخول المريض إلى المستشفى. لا يشخّص ولا يتخذ قرارات العلاج." },
-        { p: "تشمل هذه السياسة موقع ESAP، ومساحات عمل الأطباء والمسؤولين، وبوابة المريض." },
+        { p: "Rasdiya (\"Rasdiya\" أو \"نحن\") برنامج لدعم القرار السريري، يقدّم للأطباء تقديرات وقت دخول المريض إلى المستشفى. لا يشخّص ولا يتخذ قرارات العلاج." },
+        { p: "تشمل هذه السياسة موقع Rasdiya، ومساحات عمل الأطباء والمسؤولين، وبوابة المريض." },
       ],
     },
     {
       id: "roles",
       title: "من المسؤول عن بياناتك",
       blocks: [
-        { p: "عندما يستخدم مستشفى ESAP، يكون المستشفى جهة التحكم في بياناتك الشخصية وتكون ESAP جهة المعالجة لديه. نعمل فقط وفق تعليمات المستشفى الموثّقة، بموجب اتفاقية معالجة بيانات." },
+        { p: "عندما يستخدم مستشفى Rasdiya، يكون المستشفى جهة التحكم في بياناتك الشخصية وتكون ESAP جهة المعالجة لديه. نعمل فقط وفق تعليمات المستشفى الموثّقة، بموجب اتفاقية معالجة بيانات." },
         { p: "عندما تفتح حسابًا فرديًا بنفسك (طبيب مستقل أو مريض غير مرتبط بمستشفى)، تكون ESAP جهة التحكم في بيانات ذلك الحساب." },
       ],
     },
@@ -213,7 +213,7 @@ const PRIVACY_AR: LegalText = {
       title: "النظام المطبّق",
       blocks: [
         { p: "في المملكة العربية السعودية، تلتزم ESAP بنظام حماية البيانات الشخصية (الصادر بالمرسوم الملكي رقم م/19 وتاريخ 9/2/1443هـ والمعدّل بالمرسوم الملكي رقم م/148 وتاريخ 5/9/1444هـ) ولائحته التنفيذية ولائحة نقل البيانات الشخصية خارج المملكة. والهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) هي الجهة المختصة." },
-        { p: "البيانات الصحية بيانات شخصية حساسة بموجب النظام، وتحظى بالحماية الأشد التي يتطلبها. وعندما يستخدم ESAP مستشفى خارج المملكة، ينطبق أيضًا نظامه المحلي من خلال اتفاقيته معنا." },
+        { p: "البيانات الصحية بيانات شخصية حساسة بموجب النظام، وتحظى بالحماية الأشد التي يتطلبها. وعندما يستخدم Rasdiya مستشفى خارج المملكة، ينطبق أيضًا نظامه المحلي من خلال اتفاقيته معنا." },
       ],
     },
     {
@@ -303,7 +303,7 @@ const PRIVACY_AR: LegalText = {
       id: "breaches",
       title: "إذا حدث خلل",
       blocks: [
-        { p: "إذا تعرّضت بيانات شخصية للكشف، تُبلغ ESAP المستشفى المتأثر خلال 24 ساعة من علمها، ليتمكن المستشفى من إبلاغ سدايا خلال 72 ساعة كما يشترط النظام. ويُبلَّغ المتأثرون دون تأخير غير مبرر متى كان الخلل مرجّحًا أن يضرّهم." },
+        { p: "إذا تعرّضت بيانات شخصية للكشف، تُبلغ Rasdiya المستشفى المتأثر خلال 24 ساعة من علمها، ليتمكن المستشفى من إبلاغ سدايا خلال 72 ساعة كما يشترط النظام. ويُبلَّغ المتأثرون دون تأخير غير مبرر متى كان الخلل مرجّحًا أن يضرّهم." },
       ],
     },
     {
@@ -339,10 +339,10 @@ const PRIVACY_AR: LegalText = {
 
 const TERMS_EN: LegalText = {
   eyebrow: "Terms & Conditions",
-  title: "The terms for using ESAP Clinical AI.",
-  lede: "What ESAP Clinical AI is for, who may use it, and what each side is responsible for, starting with the most important part: it supports clinical judgement and never replaces it.",
+  title: "The terms for using Rasdiya.",
+  lede: "What Rasdiya is for, who may use it, and what each side is responsible for, starting with the most important part: it supports clinical judgement and never replaces it.",
   summary: [
-    "ESAP is decision support for clinicians. It is not medical advice and it does not diagnose.",
+    "Rasdiya is decision support for clinicians. It is not medical advice and it does not diagnose.",
     "This is a demonstration. Use synthetic data only, and never enter real patient information.",
     "The models in this build are placeholders. Their numbers are not calibrated and must not inform care.",
     "The clinician stays responsible for every clinical decision.",
@@ -353,15 +353,15 @@ const TERMS_EN: LegalText = {
       id: "acceptance",
       title: "Accepting these terms",
       blocks: [
-        { p: "By creating an account or using ESAP Clinical AI you accept these terms. A hospital's signed agreement with ESAP, including its data processing agreement, takes precedence over these terms for that hospital's users." },
+        { p: "By creating an account or using Rasdiya you accept these terms. A hospital's signed agreement with ESAP, including its data processing agreement, takes precedence over these terms for that hospital's users." },
       ],
     },
     {
       id: "not-medical-advice",
       title: "Decision support, not medical advice",
       blocks: [
-        { p: "ESAP gives estimates to help a clinician think. It does not diagnose, does not decide treatment, and is not a substitute for clinical judgement. Patients should not act on anything in the portal without their care team." },
-        { p: "ESAP has not been registered with or reviewed by the Saudi Food and Drug Authority (SFDA) or any other regulator. Whether each model is a medical device is being assessed." },
+        { p: "Rasdiya gives estimates to help a clinician think. It does not diagnose, does not decide treatment, and is not a substitute for clinical judgement. Patients should not act on anything in the portal without their care team." },
+        { p: "Rasdiya has not been registered with or reviewed by the Saudi Food and Drug Authority (SFDA) or any other regulator. Whether each model is a medical device is being assessed." },
       ],
     },
     {
@@ -378,7 +378,7 @@ const TERMS_EN: LegalText = {
           "Medical device marketing authorisation (MDMA) from the SFDA, through the GHAD system.",
           "Clinician accounts verified against SCFHS licences.",
         ] },
-        { p: "Until the SFDA grants marketing authorisation, ESAP's estimates will not be used to inform the care of real patients." },
+        { p: "Until the SFDA grants marketing authorisation, Rasdiya's estimates will not be used to inform the care of real patients." },
       ],
     },
     {
@@ -407,7 +407,7 @@ const TERMS_EN: LegalText = {
           "Use only your own account, and keep your password and second factor to yourself.",
           "Open only the records you need for the care you are giving.",
           "Do not try to get round access controls, test the service's security without written permission, or overload it.",
-          "Do not use ESAP to build a competing product or to re-identify people from anonymised data.",
+          "Do not use Rasdiya to build a competing product or to re-identify people from anonymised data.",
         ] },
       ],
     },
@@ -429,7 +429,7 @@ const TERMS_EN: LegalText = {
       id: "ip",
       title: "Intellectual property",
       blocks: [
-        { p: "ESAP owns the software and the models. A hospital owns its data. Using ESAP gives you a licence to use the service under these terms, nothing more." },
+        { p: "Rasdiya owns the software and the models. A hospital owns its data. Using Rasdiya gives you a licence to use the service under these terms, nothing more." },
       ],
     },
     {
@@ -466,10 +466,10 @@ const TERMS_EN: LegalText = {
 
 const TERMS_AR: LegalText = {
   eyebrow: "الشروط والأحكام",
-  title: "شروط استخدام ESAP Clinical AI.",
-  lede: "الغرض من ESAP Clinical AI، ومن يحق له استخدامه، ومسؤولية كل طرف، بدءًا بالأهم: أنه يدعم الحكم السريري ولا يحلّ محلّه أبدًا.",
+  title: "شروط استخدام Rasdiya.",
+  lede: "الغرض من Rasdiya، ومن يحق له استخدامه، ومسؤولية كل طرف، بدءًا بالأهم: أنه يدعم الحكم السريري ولا يحلّ محلّه أبدًا.",
   summary: [
-    "ESAP أداة لدعم قرار الأطباء، وليست استشارة طبية، ولا تشخّص.",
+    "Rasdiya أداة لدعم قرار الأطباء، وليست استشارة طبية، ولا تشخّص.",
     "هذا إصدار تجريبي. استخدم بيانات اصطناعية فقط، ولا تُدخل معلومات مرضى حقيقية أبدًا.",
     "النماذج في هذا الإصدار نماذج مؤقتة، وأرقامها غير معايرة ويجب ألا تُبنى عليها الرعاية.",
     "يبقى الطبيب مسؤولًا عن كل قرار سريري.",
@@ -480,15 +480,15 @@ const TERMS_AR: LegalText = {
       id: "acceptance",
       title: "قبول هذه الشروط",
       blocks: [
-        { p: "بإنشاء حساب أو استخدام ESAP Clinical AI فإنك تقبل هذه الشروط. وتتقدّم اتفاقية المستشفى الموقّعة مع ESAP، بما فيها اتفاقية معالجة البيانات، على هذه الشروط بالنسبة لمستخدمي ذلك المستشفى." },
+        { p: "بإنشاء حساب أو استخدام Rasdiya فإنك تقبل هذه الشروط. وتتقدّم اتفاقية المستشفى الموقّعة مع ESAP، بما فيها اتفاقية معالجة البيانات، على هذه الشروط بالنسبة لمستخدمي ذلك المستشفى." },
       ],
     },
     {
       id: "not-medical-advice",
       title: "دعم للقرار وليس استشارة طبية",
       blocks: [
-        { p: "تقدّم ESAP تقديرات تساعد الطبيب على التفكير. لا تشخّص، ولا تقرر العلاج، ولا تغني عن الحكم السريري. وينبغي ألا يتصرف المرضى بناءً على أي شيء في البوابة دون فريق رعايتهم." },
-        { p: "لم تُسجَّل ESAP لدى الهيئة العامة للغذاء والدواء ولم تراجعها أي جهة رقابية. ويجري تقييم ما إذا كان كل نموذج يُعدّ جهازًا طبيًا." },
+        { p: "تقدّم Rasdiya تقديرات تساعد الطبيب على التفكير. لا تشخّص، ولا تقرر العلاج، ولا تغني عن الحكم السريري. وينبغي ألا يتصرف المرضى بناءً على أي شيء في البوابة دون فريق رعايتهم." },
+        { p: "لم تُسجَّل Rasdiya لدى الهيئة العامة للغذاء والدواء ولم تراجعها أي جهة رقابية. ويجري تقييم ما إذا كان كل نموذج يُعدّ جهازًا طبيًا." },
       ],
     },
     {
@@ -505,7 +505,7 @@ const TERMS_AR: LegalText = {
           "إذن تسويق جهاز طبي من الهيئة العامة للغذاء والدواء عبر نظام غد.",
           "التحقق من حسابات الأطباء مقابل تراخيص الهيئة السعودية للتخصصات الصحية.",
         ] },
-        { p: "إلى أن تمنح الهيئة العامة للغذاء والدواء إذن التسويق، لن تُستخدم تقديرات ESAP في رعاية مرضى حقيقيين." },
+        { p: "إلى أن تمنح الهيئة العامة للغذاء والدواء إذن التسويق، لن تُستخدم تقديرات Rasdiya في رعاية مرضى حقيقيين." },
       ],
     },
     {
@@ -534,7 +534,7 @@ const TERMS_AR: LegalText = {
           "استخدم حسابك فقط، واحتفظ بكلمة مرورك وعامل التحقق الثاني لنفسك.",
           "لا تفتح إلا السجلات التي تحتاجها للرعاية التي تقدّمها.",
           "لا تحاول تجاوز ضوابط الوصول، ولا تختبر أمان الخدمة دون إذن مكتوب، ولا تُثقل عليها.",
-          "لا تستخدم ESAP لبناء منتج منافس، ولا لإعادة التعرّف على الأشخاص من بيانات مجهّلة.",
+          "لا تستخدم Rasdiya لبناء منتج منافس، ولا لإعادة التعرّف على الأشخاص من بيانات مجهّلة.",
         ] },
       ],
     },
@@ -556,7 +556,7 @@ const TERMS_AR: LegalText = {
       id: "ip",
       title: "الملكية الفكرية",
       blocks: [
-        { p: "تملك ESAP البرنامج والنماذج، ويملك المستشفى بياناته. ويمنحك استخدام ESAP ترخيصًا باستخدام الخدمة وفق هذه الشروط فحسب." },
+        { p: "تملك Rasdiya البرنامج والنماذج، ويملك المستشفى بياناته. ويمنحك استخدام Rasdiya ترخيصًا باستخدام الخدمة وفق هذه الشروط فحسب." },
       ],
     },
     {

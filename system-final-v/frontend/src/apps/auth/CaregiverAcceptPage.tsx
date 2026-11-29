@@ -30,7 +30,7 @@ type InviteView = { patientName: string; relationship: string; level: string; em
 
 function message(e: unknown): string {
   if (e instanceof ApiError) return e.message;
-  if (e instanceof NetworkError) return "Could not reach the ESAP API.";
+  if (e instanceof NetworkError) return "Could not reach the Rasdiya API.";
   return "Something went wrong.";
 }
 

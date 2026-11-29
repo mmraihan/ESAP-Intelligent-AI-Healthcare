@@ -90,7 +90,7 @@ export function PatientSettings() {
     let closed = false;
     const message = await act(
       () => api.post("/api/v1/patient/account/close", { confirm: "CLOSE" }),
-      () => { closed = true; return t("Your ESAP account is closed"); },
+      () => { closed = true; return t("Your Rasdiya account is closed"); },
     );
     setToast(message);
     if (closed) { signOut(); nav("/"); }
@@ -194,7 +194,7 @@ export function PatientSettings() {
 
       <Card title={t("Closing your account")}>
         <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.75 }}>
-          {t("Closing your ESAP account stops you signing in here. It does not delete your hospital medical record — hospitals are legally required to keep that, and it stays with them under their own rules. If you want your hospital record deleted, or a part of it corrected, that is a conversation with the hospital’s privacy officer.")}
+          {t("Closing your Rasdiya account stops you signing in here. It does not delete your hospital medical record — hospitals are legally required to keep that, and it stays with them under their own rules. If you want your hospital record deleted, or a part of it corrected, that is a conversation with the hospital’s privacy officer.")}
         </p>
         <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
           <Button icon={<LogoutIcon size={15} />} onClick={() => { signOut(); nav("/"); }}>{t("Sign out")}</Button>
@@ -211,7 +211,7 @@ export function PatientSettings() {
         open={deleting}
         onClose={() => setDeleting(false)}
         onConfirm={() => void closeAccount()}
-        title={t("Close your ESAP account")}
+        title={t("Close your Rasdiya account")}
         confirmWord={t("CLOSE")}
         actionLabel={t("Close my account")}
         body={t("Your sign-in, your form answers and your settings are deleted, and you will no longer be able to sign in here.")}

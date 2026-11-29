@@ -236,7 +236,7 @@ export function CareStory() {
 
           <div className="cs-card">
             <div className="cs-card-head">
-              <strong>ESAP · {t("intake estimate")}</strong>
+              <strong>Rasdiya · {t("intake estimate")}</strong>
               <span className="cs-illus">{t("Illustrative")}</span>
             </div>
             {EST.map((e, i) => (

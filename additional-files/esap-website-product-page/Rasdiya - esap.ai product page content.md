@@ -25,7 +25,7 @@ This follows the same layout as the Zakra page (https://www.esap.ai/en/product/z
 | Field | EN | AR |
 |---|---|---|
 | Name | Rasdiya | Rasdiya |
-| Sub-name | Clinical Decision Support | دعم القرار السريري |
+| Sub-name | Clinical AI | الذكاء السريري |
 | Tagline | Calibrated Estimates at Admission. The clinician decides. | تقديرات معايَرة عند الإدخال. والقرار للطبيب. |
 | Button | Visit site → https://rasdiya.health | زيارة الموقع → https://rasdiya.health |
 

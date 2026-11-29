@@ -82,7 +82,7 @@ function EmailConfirmation({ onResult }: { onResult: (msg: string) => void }) {
       if (r.verified) setStatus((s) => (s ? { ...s, verified: true } : s));
       onResult(r.sent ? t("Confirmation email sent. Check your inbox.") : t("Your email is already confirmed."));
     } catch (err) {
-      onResult(err instanceof ApiError ? err.message : t("Could not reach the ESAP API."));
+      onResult(err instanceof ApiError ? err.message : t("Could not reach the Rasdiya API."));
     } finally {
       setBusy(false);
     }

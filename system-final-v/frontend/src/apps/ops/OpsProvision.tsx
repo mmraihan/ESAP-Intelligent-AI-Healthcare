@@ -165,7 +165,7 @@ export function OpsProvision() {
                 set their credential, or sign in through the hospital&rsquo;s SSO, when they accept.
               </Banner>
               <p className="muted" style={{ fontSize: 12.5, margin: 0, lineHeight: 1.6 }}>
-                Every other account in this tenant is created by them, not by you. ESAP does not
+                Every other account in this tenant is created by them, not by you. Rasdiya does not
                 provision clinicians into a customer&rsquo;s hospital.
               </p>
             </Card>

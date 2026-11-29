@@ -87,7 +87,7 @@ export function WaitlistPage() {
           <div className="wl-intro">
             <HeartMonitor className="wl-heart" />
             <span className="hero-eyebrow">{t("Early access")}</span>
-            <h1>{t("Join the ESAP waitlist.")}</h1>
+            <h1>{t("Join the Rasdiya waitlist.")}</h1>
             <p className="hero-lede">
               {t("We are opening pilot places to hospitals and clinicians in stages. Leave your details and our team will contact you when a place is ready for your setting.")}
             </p>
@@ -191,7 +191,7 @@ export function WaitlistPage() {
                 </div>
 
                 <label className="auth-field">
-                  <span className="auth-label">{t("What would you like to use ESAP for?")}</span>
+                  <span className="auth-label">{t("What would you like to use Rasdiya for?")}</span>
                   <textarea className="input auth-input is-plain wl-textarea" rows={3} maxLength={2000} placeholder={t("Optional. Please do not include patient information.")}
                     value={form.message} onChange={set("message")} />
                 </label>

@@ -187,7 +187,7 @@ export function AdminUsage() {
       {tab === "outcomes" && (
         <>
           <Banner tone="warning" title="These are associations, not attributed effects">
-            The figures below compare periods before and after ESAP was introduced on each unit. They
+            The figures below compare periods before and after Rasdiya was introduced on each unit. They
             are not a controlled comparison, and anything that changed at the same time — staffing,
             case mix, a new pathway — is also in them. Treat them as a prompt to investigate, not as a
             measured effect of the software.

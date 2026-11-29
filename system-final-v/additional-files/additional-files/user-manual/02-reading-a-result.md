@@ -60,7 +60,7 @@ The phrases, from lowest to highest:
 | 70% and above | *among the highest of admissions* |
 
 **Why one blue colour ramp and not red/amber/green?** A traffic light trains the eye to
-snap-judge ("green means ignore"), which is exactly the over-reliance ESAP is designed to
+snap-judge ("green means ignore"), which is exactly the over-reliance Rasdiya is designed to
 avoid. Red/green colour blindness is also common. Read the number and the phrase.
 
 M-04 (readmission) also shows a marker when it is **above the alert threshold** your hospital

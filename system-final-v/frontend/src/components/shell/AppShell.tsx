@@ -32,7 +32,7 @@ export function BrandMark({ size = 30, withWordmark = true }: { size?: number; w
       <img className="brand-mark" src={LOGO_SRC} width={size} height={size} alt="" aria-hidden="true" />
       {withWordmark && (
         <span className="brand-words">
-          <strong>ESAP</strong>
+          <strong>Rasdiya</strong>
           <span>{t("Clinical AI")}</span>
         </span>
       )}

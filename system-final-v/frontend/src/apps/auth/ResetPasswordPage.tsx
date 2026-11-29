@@ -33,7 +33,7 @@ export function ResetPasswordPage() {
       await api.post("/api/v1/auth/password/reset", { token, new_password: next }, { anonymous: true });
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : t("Could not reach the ESAP API."));
+      setError(err instanceof ApiError ? err.message : t("Could not reach the Rasdiya API."));
     } finally {
       setBusy(false);
     }

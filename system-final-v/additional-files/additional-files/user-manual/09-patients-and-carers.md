@@ -25,8 +25,8 @@ purpose.
 ## Getting started
 
 - **Your hospital set you up:** sign in with the details they gave you.
-- **You are using ESAP on your own**, not linked to a hospital: create an account from the
-  sign-in page (choose *patient*). Your home page then says you are using ESAP on your own,
+- **You are using Rasdiya on your own**, not linked to a hospital: create an account from the
+  sign-in page (choose *patient*). Your home page then says you are using Rasdiya on your own,
   and you can check how you are feeling and prepare a summary for an appointment.
 
 The first time, a **welcome** page asks two questions: **what language** you would like

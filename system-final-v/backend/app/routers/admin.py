@@ -485,7 +485,7 @@ def request_record(
     if path == "tefca" and level != entitlements.INTEROP_TEFCA:
         raise ApiError(
             403,
-            "Your plan can transfer records ESAP-to-ESAP only. Reaching an external EHR over "
+            "Your plan can transfer records Rasdiya-to-Rasdiya only. Reaching an external EHR over "
             "TEFCA needs the Professional plan or higher.",
         )
 

@@ -7907,7 +7907,7 @@
       "name": "Individual — Free",
       "priceLabel": "$0",
       "unit": "per month",
-      "forWho": "A single clinician trying ESAP on their own cases.",
+      "forWho": "A single clinician trying Rasdiya on their own cases.",
       "features": [
         "M-02, M-03, M-05",
         "Why panel on every score",
@@ -8005,7 +8005,7 @@
         },
         {
           "label": "Interop",
-          "value": "ESAP-to-ESAP only"
+          "value": "Rasdiya-to-Rasdiya only"
         },
         {
           "label": "Data residency",
@@ -8034,7 +8034,7 @@
         },
         {
           "label": "Interop",
-          "value": "TEFCA + ESAP fast path"
+          "value": "TEFCA + Rasdiya fast path"
         },
         {
           "label": "Data residency",

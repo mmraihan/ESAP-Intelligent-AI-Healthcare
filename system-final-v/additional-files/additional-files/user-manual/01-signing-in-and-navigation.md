@@ -8,7 +8,7 @@ For everyone. How to get in, how to get an account, and how the screen is laid o
 
 ## 1.1 Signing in
 
-Open the ESAP address your hospital gave you (in the demo, **http://localhost:5175**). You land
+Open the Rasdiya address your hospital gave you (in the demo, **http://localhost:5175**). You land
 on the **public website**: **Product · Evidence · Security · Pricing** along the top. Click
 **Sign in**.
 
@@ -78,7 +78,7 @@ Your hospital normally gives you portal access. You can also create your own acc
 
 The same layout is used everywhere.
 
-- **Top bar:** the ESAP logo (returns to your home screen), the surface you are in, the
+- **Top bar:** the Rasdiya logo (returns to your home screen), the surface you are in, the
   hospital name, your **role badge**, a **theme toggle** (light / dark / system) and your
   name. In the patient portal there is also a **language toggle** (English / العربية).
   ESAP platform staff get a **hospital switcher** in place of the hospital name; everyone
@@ -88,8 +88,8 @@ The same layout is used everywhere.
 - **Left rail:** only the screens your role can use. On a phone, open it with **☰**. At the
   bottom is the line **"Decision support, not diagnosis."** It is on every screen on purpose.
   Above that line, every role (patients included) also has a **Design system** link. It is a
-  reference area for the people building ESAP (**Design system**, **Permissions matrix**,
-  **Blueprint coverage**) and changes nothing; click the ESAP logo to get back to your home
+  reference area for the people building Rasdiya (**Design system**, **Permissions matrix**,
+  **Blueprint coverage**) and changes nothing; click the Rasdiya logo to get back to your home
   screen.
 - **Intake assistant:** a chat button in the bottom-right corner (see 1.4).
 - **Messages:** after an action, a short message at the bottom of the screen says what the
@@ -122,11 +122,11 @@ Close it with the **×** (*Close assistant*).
 
 | What you see | What it means |
 |---|---|
-| A full page saying **Cannot reach the ESAP server** | The server is down or unreachable. Nothing can be shown or saved until it is back. Click **Try again** once it is running. |
+| A full page saying **Cannot reach the Rasdiya server** | The server is down or unreachable. Nothing can be shown or saved until it is back. Click **Try again** once it is running. |
 | **This screen could not be shown** | A single screen failed. Click **Try again**, or use the left rail to go elsewhere. Report which screen and what you clicked. |
 | **This screen does not exist** | The address is wrong. Use **Back to your workspace**. |
 | You are sent back to the sign-in page | Your session ended, for example because an admin changed your role or reset your password, or the demo was reset. Sign in again. |
-| You typed a screen's address and landed on your home screen instead | Your role cannot use that screen, so ESAP sends you home. |
+| You typed a screen's address and landed on your home screen instead | Your role cannot use that screen, so Rasdiya sends you home. |
 | A message saying your role cannot do something | The server refused the action for your role. See [chapter 10](10-permissions-reference.md). |
 
 Next: [2. Reading a result →](02-reading-a-result.md)

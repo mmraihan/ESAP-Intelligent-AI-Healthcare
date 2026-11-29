@@ -1,4 +1,4 @@
-# ESAP Clinical AI — public marketing and evidence pages only.
+# Rasdiya — public marketing and evidence pages only.
 User-agent: *
 Allow: /$
 Allow: /product

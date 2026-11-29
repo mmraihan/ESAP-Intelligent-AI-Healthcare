@@ -1,18 +1,18 @@
-# ESAP Clinical AI: User Manual
+# Rasdiya: User Manual
 
-This manual is for the people who use ESAP day to day. Find your job in the table below and
+This manual is for the people who use Rasdiya day to day. Find your job in the table below and
 read your chapter; every chapter starts with the tasks you will actually do, then describes
 each screen.
 
 New to the project and just want to get it running and look around? Read
-[`../ESAP-START-HERE-user-guide.md`](../ESAP-START-HERE-user-guide.md) first. It is the
+[`../Rasdiya-START-HERE-user-guide.md`](../Rasdiya-START-HERE-user-guide.md) first. It is the
 15-minute setup and guided tour. This manual is the reference you come back to.
 
 ---
 
-## What ESAP does
+## What Rasdiya does
 
-When a patient is **admitted**, ESAP uses only what is known at that moment to estimate five
+When a patient is **admitted**, Rasdiya uses only what is known at that moment to estimate five
 things:
 
 | Model | Question it answers |
@@ -49,7 +49,7 @@ things:
 
 ## Roles at a glance
 
-ESAP has **15 roles** on **four surfaces**. After signing in, each role lands on its own home
+Rasdiya has **15 roles** on **four surfaces**. After signing in, each role lands on its own home
 screen.
 
 | Surface | Role | Lands on | Chapter |
@@ -83,7 +83,7 @@ Read this once, because it explains most "why doesn't this work?" moments.
 
 - **All data is synthetic.** No real patients and no MIMIC records. The demo hospital is
   **St. Yves Medical Center**.
-- **Everything you do is saved** on the ESAP server and written to the audit log. Every
+- **Everything you do is saved** on the Rasdiya server and written to the audit log. Every
   **Export** / **Download** button saves a file to your computer (CSV for tables, JSON
   otherwise; the one exception is a patient's **Download everything (PDF)**, which saves a
   printable PDF) and, when it carries patient data, is logged as `export.phi` first. An

@@ -64,7 +64,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     lifespan=lifespan,
-    title="ESAP Intelligent AI Healthcare — API",
+    title="Rasdiya — API",
     version="1.0.0",
     description=(
         "Clinical decision support at hospital intake. Every feature is cut at "

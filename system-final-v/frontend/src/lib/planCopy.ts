@@ -15,7 +15,7 @@ const AS_BUILT: Record<string, string> = {
   "Dedicated isolation tier": "Dedicated isolation tier (planned)",
   "Health systems, on-prem deployments, and anyone with a BAA negotiation.":
     "Health systems that need a dedicated deployment and a negotiated data processing agreement.",
-  "TEFCA + ESAP fast path": "ESAP fast path (TEFCA planned)",
+  "TEFCA + Rasdiya fast path": "Rasdiya fast path (TEFCA planned)",
   "DB-per-tenant or single-tenant VPC": "Dedicated isolation planned",
   "US": "Saudi hosting planned",
   "US or EU": "Saudi hosting planned",

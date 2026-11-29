@@ -226,7 +226,7 @@ export function ModelEvidencePage() {
 
       <section>
         <Banner tone="accent" title={t("What we do not have")}>
-          {t("No controlled outcome study. No published peer-reviewed trial of this system. No claim that using ESAP reduces mortality, length of stay or readmission. When those exist, they will be pre-registered and they will be linked here whichever way they come out.")}
+          {t("No controlled outcome study. No published peer-reviewed trial of this system. No claim that using Rasdiya reduces mortality, length of stay or readmission. When those exist, they will be pre-registered and they will be linked here whichever way they come out.")}
         </Banner>
       </section>
     </SiteLayout>

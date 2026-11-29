@@ -41,7 +41,7 @@
 | **Break-glass** | A time-limited, justified emergency access to one patient record |
 | **Match (MPI) score** | How closely two identity records match. Below the threshold, a person must confirm. |
 | **ADT** | HL7v2 admit / transfer / discharge messages. An admission message creates an encounter and sets t₀. |
-| **SMART on FHIR** | Opening ESAP inside the EHR with the patient already selected |
+| **SMART on FHIR** | Opening Rasdiya inside the EHR with the patient already selected |
 | **SCIM** | Automatic account creation and removal from the hospital's identity system |
 | **Canary** | Serving a new model version to a small share of traffic before full rollout |
 | **Promotion gate** | The rule that a version advances only when every patient group clears its bar |
@@ -98,7 +98,7 @@ Click your name → **Sign out**, then sign in as another account, or use the **
 as any role** card on the sign-in page. There is no role switcher inside the app.
 
 **Where did a button go?**
-ESAP only shows the buttons your role can use. If a colleague sees **Export**, **Ask**, **New
+Rasdiya only shows the buttons your role can use. If a colleague sees **Export**, **Ask**, **New
 encounter** or **Discharge** and you do not, your role does not have that right (see
 [chapter 10](10-permissions-reference.md)).
 
@@ -124,7 +124,7 @@ The **History** tab's model-version badge tells you: `stub-1.0.0` means the stan
 
 | What you see | What to do |
 |---|---|
-| **Cannot reach the ESAP server** | The server is not running or not reachable. Start it (below), then **Try again**. |
+| **Cannot reach the Rasdiya server** | The server is not running or not reachable. Start it (below), then **Try again**. |
 | Sent back to the sign-in page | Your session ended (role change, password reset, or a demo reset). Sign in again. |
 | A message that your role lacks a capability | The server refused the action for your role. See [chapter 10](10-permissions-reference.md). |
 | You typed a screen's address and landed on your home screen | Your role cannot use that screen. |

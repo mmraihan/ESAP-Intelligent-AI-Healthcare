@@ -160,7 +160,7 @@ export function AdminRoster() {
       <PageHeader
         eyebrow="Hospital admin"
         title="Roster"
-        lede="Everyone with access to ESAP in this tenant, what role they hold, and how far that role reaches."
+        lede="Everyone with access to Rasdiya in this tenant, what role they hold, and how far that role reaches."
         actions={
           <>
             <Button icon={<DownloadIcon size={15} />} onClick={() => void requestExport("roster", "Roster export requested from the admin console").then(setToast)}>Export</Button>
@@ -314,7 +314,7 @@ export function AdminRoster() {
         title="Deactivate this account"
         confirmWord={deactivating?.name.split(",")[0] ?? ""}
         actionLabel="Deactivate"
-        body={<>You are about to remove <strong>{deactivating?.name}</strong>&rsquo;s access to ESAP.</>}
+        body={<>You are about to remove <strong>{deactivating?.name}</strong>&rsquo;s access to Rasdiya.</>}
         consequences={[
           "Any active session is terminated at the next request, which may be mid-shift.",
           "Assessments they have already acknowledged remain in the record with their name on them.",

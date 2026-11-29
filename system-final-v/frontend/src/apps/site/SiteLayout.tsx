@@ -66,7 +66,7 @@ export function SiteHeader() {
   return (
     <header className={cx("pub-nav", (scrolled || menuOpen) && "is-scrolled")}>
       <div className="pub-wrap pub-nav-inner">
-        <Link to="/product" className="brand-link" aria-label={t("ESAP Clinical AI — product home")}><BrandMark /></Link>
+        <Link to="/product" className="brand-link" aria-label={t("Rasdiya — product home")}><BrandMark /></Link>
         <DemoBadge />
         <nav className="pub-nav-links" aria-label="Main">{LINKS.map((l) => link(l, "pub-link"))}</nav>
         <div className="pub-nav-actions">
@@ -109,7 +109,7 @@ export function SiteFooter() {
           <div className="pub-foot-brand">
             <BrandMark />
             <p>
-              {t("ESAP is clinical decision support. It does not diagnose, and it does not make treatment decisions. A qualified clinician reviews every estimate independently.")}
+              {t("Rasdiya is clinical decision support. It does not diagnose, and it does not make treatment decisions. A qualified clinician reviews every estimate independently.")}
             </p>
           </div>
           <div className="pub-foot-cols">

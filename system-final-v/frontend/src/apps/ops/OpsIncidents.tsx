@@ -20,7 +20,7 @@ import { actAndRefresh, isLive } from "@/api/actions";
 import { api } from "@/api/client";
 
 const CLOCKS: { key: BreachClock; label: string; rule: string }[] = [
-  { key: "controller", label: "Tell the affected hospital", rule: "Within 24 h of becoming aware (ESAP to the controller)" },
+  { key: "controller", label: "Tell the affected hospital", rule: "Within 24 h of becoming aware (Rasdiya to the controller)" },
   { key: "regulator", label: "Notify SDAIA", rule: "Within 72 h (Saudi PDPL; the hospital files, ESAP supports)" },
   { key: "data_subjects", label: "Tell the people affected", rule: "Without undue delay, when the breach is likely to harm them" },
 ];

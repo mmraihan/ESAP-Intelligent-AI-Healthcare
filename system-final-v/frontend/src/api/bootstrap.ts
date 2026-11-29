@@ -65,8 +65,8 @@ export async function hydratePublic(): Promise<void> {
 function offline(error: unknown): BootResult {
   const reason =
     error instanceof NetworkError
-      ? `The ESAP server at ${API_BASE} cannot be reached.`
-      : `The ESAP server answered with an error: ${(error as Error).message}`;
+      ? `The Rasdiya server at ${API_BASE} cannot be reached.`
+      : `The Rasdiya server answered with an error: ${(error as Error).message}`;
   SOURCE.current = { kind: "offline", reason };
   notifyDataChanged();
   return { source: "offline", authenticated: false, session: null, reason };

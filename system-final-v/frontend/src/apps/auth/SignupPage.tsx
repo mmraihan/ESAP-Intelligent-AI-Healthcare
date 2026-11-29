@@ -100,7 +100,7 @@ export function SignupPage() {
       }
       nav(kind === "patient" ? "/welcome" : ROLES[role].home);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : err instanceof NetworkError ? t("Could not reach the ESAP API.") : t("Something went wrong."));
+      setError(err instanceof ApiError ? err.message : err instanceof NetworkError ? t("Could not reach the Rasdiya API.") : t("Something went wrong."));
     } finally {
       setBusy(false);
     }

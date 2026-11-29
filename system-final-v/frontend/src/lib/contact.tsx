@@ -1,5 +1,5 @@
 /**
- * The public contact addresses for ESAP Clinical AI (rasdiya.health).
+ * The public contact addresses for Rasdiya (rasdiya.health).
  *
  *  - care@esap.ai     customer help: contact, privacy and terms pages
  *  - billing@esap.ai  payment and invoice questions

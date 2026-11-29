@@ -578,7 +578,7 @@ export function ChatPanel({ open, onClose, enc }: { open: boolean; onClose: () =
       const r = await api.post<{ answer: string; sources: string[] }>(`/api/v1/encounters/${enc.id}/ask`, { question: q });
       setLog((l) => [...l, { who: "esap", text: r.answer, source: r.sources.join(" · ") || undefined }]);
     } catch (error) {
-      const text = error instanceof ApiError ? error.message : "Could not reach the ESAP API.";
+      const text = error instanceof ApiError ? error.message : "Could not reach the Rasdiya API.";
       setLog((l) => [...l, { who: "esap", text, source: "error" }]);
     } finally {
       setAsking(false);

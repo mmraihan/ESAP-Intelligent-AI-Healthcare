@@ -94,7 +94,7 @@ describe("Arabic dictionary", () => {
 
 /** Latin tokens allowed in Arabic output: people's names and fixed acronyms. */
 const ALLOWED = new Set<string>([
-  "ESAP", "PDF", "QR", "SMART", "ADT", "SSO", "HL7", "EN", "English", "Arabic", "RN", "NP", "MD",
+  "Rasdiya", "ESAP", "PDF", "QR", "SMART", "ADT", "SSO", "HL7", "EN", "English", "Arabic", "RN", "NP", "MD",
   "PharmD", "Dr", "Okonkwo", "StepCount", "M", // "M-04" style model ids in role blurbs
   ...USERS.flatMap((u) => u.name.replace(/[,.]/g, " ").split(/\s+/)),
   ...CARE_TEAM.flatMap((c) => c.name.replace(/[,.]/g, " ").split(/\s+/)),

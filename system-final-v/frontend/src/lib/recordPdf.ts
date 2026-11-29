@@ -116,7 +116,7 @@ export function buildRecordPdf(data: RecordExport, meta: ExportMeta): jsPDF {
     doc.rect(0, 0, PAGE_W, 3, "F");
     logo(M, 10, 13);
     font("bold", 16); color(INK);
-    doc.text("ESAP", M + 17, 16);
+    doc.text("Rasdiya", M + 17, 16);
     font("bold", 7.5); color(VITAL);
     doc.text("CLINICAL AI", M + 17, 20.5, { charSpace: 0.6 });
     font("normal", 7.5); color(MUTED);
@@ -139,7 +139,7 @@ export function buildRecordPdf(data: RecordExport, meta: ExportMeta): jsPDF {
     doc.rect(0, 0, PAGE_W, 3, "F");
     logo(M, 8, 8);
     font("bold", 9); color(INK);
-    doc.text("ESAP Clinical AI - Patient Health Record", M + 11, 13.5);
+    doc.text("Rasdiya - Patient Health Record", M + 11, 13.5);
     font("normal", 8); color(MUTED);
     doc.text(`${name}  |  ${mrnTag}`, PAGE_W - M, 13.5, { align: "right" });
     doc.setDrawColor(...RULE);
@@ -366,7 +366,7 @@ export function buildRecordPdf(data: RecordExport, meta: ExportMeta): jsPDF {
     font("bold", 7); color(ACCENT);
     doc.text("CONFIDENTIAL - PERSONAL HEALTH INFORMATION", M, PAGE_H - 9.5);
     font("normal", 7); color(MUTED);
-    doc.text(`${name}  |  ${mrnTag}  |  ESAP Clinical AI`, M, PAGE_H - 6);
+    doc.text(`${name}  |  ${mrnTag}  |  Rasdiya`, M, PAGE_H - 6);
     doc.text(`Page ${i} of ${pages}`, PAGE_W - M, PAGE_H - 9.5, { align: "right" });
   }
   return doc;

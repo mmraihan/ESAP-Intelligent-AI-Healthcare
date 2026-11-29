@@ -50,7 +50,7 @@ export function LoginPage() {
       await api.post("/api/v1/auth/password/forgot", { email: email.trim(), lang: currentLang() }, { anonymous: true });
       setResetNote(t("If that address has an account, we have emailed it a link to choose a new password. The link works for 60 minutes. Hospital staff accounts are reset by the hospital's administrator, who has been told."));
     } catch {
-      setResetNote(t("Could not reach the ESAP API."));
+      setResetNote(t("Could not reach the Rasdiya API."));
     }
   }
 
@@ -148,7 +148,7 @@ export function LoginPage() {
 
           <p className="auth-sso"><ShieldIcon size={13} /> {t("Hospital single sign-on is not connected in this build yet.")}</p>
 
-          <div className="auth-divider">{t("New to ESAP?")}</div>
+          <div className="auth-divider">{t("New to Rasdiya?")}</div>
 
           <div className="auth-paths">
             <button type="button" className="auth-path" onClick={() => nav("/signup")}>

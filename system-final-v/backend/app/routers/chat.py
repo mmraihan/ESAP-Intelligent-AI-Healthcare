@@ -68,7 +68,7 @@ def _llm_reply(message: str, captured: list[str], missing: list[str], patient_vo
     who = ("a patient or caregiver, so use plain, warm, non-technical language and never quote a risk score"
            if patient_voice else "a clinician, so be concise and use clinical shorthand")
     system = (
-        "You are ESAP's intake assistant. You help enter admission information by conversation. "
+        "You are Rasdiya's intake assistant. You help enter admission information by conversation. "
         f"You are talking to {who}. Keep the reply to 1-3 short sentences. "
         "Acknowledge what was just captured, then ask ONE clear next question for a missing item. "
         "Never provide a diagnosis or a risk number; you only collect information. No markdown headers."

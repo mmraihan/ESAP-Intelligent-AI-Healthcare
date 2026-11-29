@@ -209,7 +209,7 @@ export function PatientRecords() {
           </li>
           <li>
             <GlobeIcon size={16} />
-            <span>{tr("**A structured file** — everything we hold about you in one JSON file: your record, what you told us in your forms, your requests, your consent choices and who looked at your record. It is ESAP’s own layout, not yet the FHIR standard, so another hospital may need help importing it.")}</span>
+            <span>{tr("**A structured file** — everything we hold about you in one JSON file: your record, what you told us in your forms, your requests, your consent choices and who looked at your record. It is Rasdiya’s own layout, not yet the FHIR standard, so another hospital may need help importing it.")}</span>
           </li>
         </ul>
       </Card>

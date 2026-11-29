@@ -21,7 +21,7 @@ import { api } from "@/api/client";
 const MPI_THRESHOLD = 0.92;
 
 const PATH_LABEL: Record<TransferRequest["path"], string> = {
-  esap_fast: "ESAP-to-ESAP",
+  esap_fast: "Rasdiya-to-Rasdiya",
   tefca: "TEFCA / QHIN",
   manual: "Direct / patient request",
 };
@@ -162,9 +162,9 @@ export function AdminInterop() {
         <Card title="The two paths" subtitle="§7.1">
           <div className="flag-row">
             <div className="flag-meta">
-              <strong>ESAP-to-ESAP fast path</strong>
+              <strong>Rasdiya-to-Rasdiya fast path</strong>
               <span>
-                Both hospitals run ESAP. The record moves as a structured bundle with the coded history
+                Both hospitals run Rasdiya. The record moves as a structured bundle with the coded history
                 already mapped to CCSR, so it is immediately usable by the models rather than needing
                 re-coding. Typical round trip: under two seconds.
               </span>
@@ -175,7 +175,7 @@ export function AdminInterop() {
             <div className="flag-meta">
               <strong>TEFCA / external EHR</strong>
               <span>
-                The other side runs something else. ESAP queries through a QHIN using standard FHIR and
+                The other side runs something else. Rasdiya queries through a QHIN using standard FHIR and
                 takes what comes back, which is usually narrative documents rather than coded data.
                 Slower, lossier, and the only option most of the time.
               </span>

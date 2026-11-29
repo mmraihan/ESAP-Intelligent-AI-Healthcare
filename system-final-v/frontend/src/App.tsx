@@ -74,7 +74,7 @@ function OfflineScreen() {
         <BrandMark />
         <DemoBadge />
         <span className="pub-offline-icon"><ServerIcon size={20} /></span>
-        <h1>Cannot reach the ESAP server</h1>
+        <h1>Cannot reach the Rasdiya server</h1>
         <p>
           {reason && <>{reason} </>}Everything behind sign-in comes from the server, so nothing can be shown
           or saved until it is back. Check that the backend is running, then try again.

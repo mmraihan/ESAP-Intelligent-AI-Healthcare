@@ -58,7 +58,7 @@ export function OpsBreakGlass() {
       await elevate(g.reason, g.ticket, left, g.id);
       setToast(`Elevated under ${g.ticket} — the countdown is in the banner above`);
     } catch (error) {
-      setToast(error instanceof ApiError ? error.message : "Could not reach the ESAP API.");
+      setToast(error instanceof ApiError ? error.message : "Could not reach the Rasdiya API.");
     }
   }
 
@@ -155,7 +155,7 @@ export function OpsBreakGlass() {
 
       <Banner tone="accent" icon={<ShieldIcon size={16} />} title="What a tenant can do about this">
         A hospital can disable break-glass entirely from their own org settings. If they do, nobody at
-        ESAP can be granted access to a chart there under any circumstances — including to investigate
+        Rasdiya can be granted access to a chart there under any circumstances — including to investigate
         a fault they themselves reported. Several customers choose exactly that, and it is the correct
         default for anyone who can operate without vendor support on live data.
       </Banner>

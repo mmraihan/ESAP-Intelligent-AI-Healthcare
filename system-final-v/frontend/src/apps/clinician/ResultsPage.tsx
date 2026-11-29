@@ -94,7 +94,7 @@ export function ResultsPage({ readOnly }: { readOnly?: boolean }) {
   async function acknowledge(note: string) {
     if (!enc) return;
     if (SOURCE.current.kind !== "api") {
-      setToast("Not saved — the ESAP server cannot be reached");
+      setToast("Not saved — the Rasdiya server cannot be reached");
       return;
     }
     setAckBusy(true);
@@ -111,7 +111,7 @@ export function ResultsPage({ readOnly }: { readOnly?: boolean }) {
       // The encounter's state moved on the server; show it here too.
       await hydrateFromApi().catch(() => undefined);
     } catch (error) {
-      setToast(error instanceof ApiError ? error.message : "Could not reach the ESAP API.");
+      setToast(error instanceof ApiError ? error.message : "Could not reach the Rasdiya API.");
     } finally {
       setAckBusy(false);
     }

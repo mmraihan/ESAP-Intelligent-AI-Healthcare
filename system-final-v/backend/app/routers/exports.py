@@ -188,8 +188,8 @@ def _payload(kind: str, actor: Actor, tenant_id: str, scope: dict) -> tuple[list
                 "SELECT doc FROM processing_consents WHERE patient_id=? ORDER BY json_extract(doc,'$.decidedAt')",
                 (actor.user_id,)),
             "accessHistory": audit.patient_history(actor.email, actor.user_id),
-            "format": {"name": "ESAP patient record export", "version": "1.1", "encoding": "JSON",
-                       "note": "A structured JSON file in ESAP's own layout. It is not FHIR."},
+            "format": {"name": "Rasdiya patient record export", "version": "1.1", "encoding": "JSON",
+                       "note": "A structured JSON file in Rasdiya's own layout. It is not FHIR."},
         }, 1
     raise ApiError(422, f"Unknown export kind '{kind}'.")
 

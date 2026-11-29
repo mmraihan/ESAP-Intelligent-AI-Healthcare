@@ -52,7 +52,7 @@ def test_signup_sends_a_confirmation_from_no_reply(client):
     email = _addr("signup")
     _signup(client, email)
     [mail] = _outbox(email)
-    assert mail["subject"].startswith("Your ESAP Clinical AI account is ready")
+    assert mail["subject"].startswith("Your Rasdiya account is ready")
     assert "[link withheld]" in mail["body"] and mail["lang"] == "en"
     assert "no-reply@esap.ai" in mail["from"] and mail["replyTo"] == "care@esap.ai"
     assert "care@esap.ai" in mail["body"] and "/login" in mail["body"]
@@ -62,7 +62,7 @@ def test_password_reset_replies_go_to_support(client):
     email = _addr("reset")
     _signup(client, email, role="patient")
     assert client.post("/api/v1/auth/password/forgot", json={"email": email}).status_code == 202
-    mail = [m for m in _outbox(email) if m["subject"] == "Reset your ESAP password"][0]
+    mail = [m for m in _outbox(email) if m["subject"] == "Reset your Rasdiya password"][0]
     assert mail["replyTo"] == "care@esap.ai" and "[link withheld]" in mail["body"]
 
 
@@ -149,7 +149,7 @@ def test_payment_failure_is_emailed_once(client, polar):
     _send(client, {"type": "subscription.active", "data": sub})
     _send(client, {"type": "subscription.past_due", "data": {**sub, "status": "past_due"}})
     _send(client, {"type": "subscription.updated", "data": {**sub, "status": "past_due"}})
-    failed = [m for m in _outbox(email) if m["subject"] == "Your ESAP payment didn't go through"]
+    failed = [m for m in _outbox(email) if m["subject"] == "Your Rasdiya payment didn't go through"]
     assert len(failed) == 1 and failed[0]["replyTo"] == "billing@esap.ai"
 
 
@@ -209,7 +209,7 @@ def test_resend_is_rate_limited_then_sends(client, captured):
     db.patch_doc("users", session["user"]["id"], {"emailVerifySentAt": "2020-01-01T00:00:00Z"})
     r = client.post("/api/v1/auth/email/resend", headers=headers)
     assert r.status_code == 202 and r.json()["sent"] is True
-    assert _outbox(email)[-1]["subject"] == "Confirm your email for ESAP Clinical AI"
+    assert _outbox(email)[-1]["subject"] == "Confirm your email for Rasdiya"
 
 
 def test_seeded_accounts_need_no_confirmation(client, auth):
@@ -232,10 +232,10 @@ def test_arabic_signup_and_reset_are_in_arabic(client):
     # No language on the request: the one saved on the account is used.
     client.post("/api/v1/auth/password/forgot", json={"email": email})
     reset = _outbox(email)[-1]
-    assert reset["subject"] == "إعادة تعيين كلمة مرور ESAP" and "لا يستقبل الردود" in reset["body"]
+    assert reset["subject"] == "إعادة تعيين كلمة مرور Rasdiya" and "لا يستقبل الردود" in reset["body"]
     # The page language wins when given.
     client.post("/api/v1/auth/password/forgot", json={"email": email, "lang": "en"})
-    assert _outbox(email)[-1]["subject"] == "Reset your ESAP password"
+    assert _outbox(email)[-1]["subject"] == "Reset your Rasdiya password"
 
 
 def test_bad_language_is_rejected(client):

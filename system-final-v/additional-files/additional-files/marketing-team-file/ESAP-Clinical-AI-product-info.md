@@ -1,11 +1,11 @@
-# ESAP Clinical AI — Product Information
+# Rasdiya — Product Information
 
 > Contains login details. Please share by DM only.
 
 | Field | Details |
 |---|---|
 | **Generic Name** | AI-powered clinical decision-support and care collaboration platform (SaaS) |
-| **Product Name** | ESAP Clinical AI |
+| **Product Name** | Rasdiya |
 | **Category** | Healthcare AI / Clinical Decision Support / Healthcare SaaS |
 | **Industry** | Healthcare: hospitals, health systems, clinicians and patients |
 | **Current Product Stage** | **Work in Progress.** The product is live as a working demo. The AI models are still being improved. |
@@ -32,9 +32,9 @@ All people and patients in the demo are made up. There is no real patient data.
 
 ## Short Product Description
 
-ESAP Clinical AI is a **cloud-based (SaaS) healthcare platform** that brings AI insights, hospital teams, patients and other hospitals together in one place. Hospitals subscribe and go live without installing anything. Each hospital gets its own secure, private space on the platform.
+Rasdiya is a **cloud-based (SaaS) healthcare platform** that brings AI insights, hospital teams, patients and other hospitals together in one place. Hospitals subscribe and go live without installing anything. Each hospital gets its own secure, private space on the platform.
 
-**At admission, AI gives an early picture of the patient.** Staff enter the information available when a patient arrives, such as age, vital signs, first blood tests, past conditions, medicines and the admission note. Within seconds, ESAP gives five early insights:
+**At admission, AI gives an early picture of the patient.** Staff enter the information available when a patient arrives, such as age, vital signs, first blood tests, past conditions, medicines and the admission note. Within seconds, Rasdiya gives five early insights:
 
 1. **Possible conditions:** a ranked list of conditions the patient may have
 2. **Risk of death** during the hospital stay

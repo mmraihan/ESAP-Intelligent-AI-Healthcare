@@ -114,7 +114,7 @@ export function OpsAudit() {
       <Card title="What a customer sees of this log" subtitle="Transparency, both directions">
         <p className="prose" style={{ margin: 0 }}>
           Every entry here that touches a specific tenant is mirrored into that tenant&rsquo;s own audit
-          log, visible to their privacy officer, with the same reason text. A hospital can see what ESAP
+          log, visible to their privacy officer, with the same reason text. A hospital can see what Rasdiya
           did in their environment without asking us, and without taking our word for it. Entries that
           touch no tenant — a global feature-flag change, a plan-catalog edit — stay here.
         </p>

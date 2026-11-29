@@ -69,7 +69,7 @@ export function PatientHome() {
         title={t("Hello, {name}", { name: name.split(" ")[0] })}
         lede={
           isIndividual
-            ? t("You are using ESAP on your own, not linked to a hospital. You can check how you are feeling and produce a summary to take to an appointment.")
+            ? t("You are using Rasdiya on your own, not linked to a hospital. You can check how you are feeling and produce a summary to take to an appointment.")
             : t("Everything your care team has shared with you, and the things you can do here.")
         }
       />
@@ -184,7 +184,7 @@ export function PatientHome() {
       </Card>
 
       <Banner tone="accent" icon={<ClipboardIcon size={18} />} title={t("A note about what this service is")}>
-        {t("ESAP helps your care team think about your admission by comparing it with many past hospital stays. It does not decide anything. Every decision about your care is made by a person, and anything you see here has been read by one of them first.")}
+        {t("Rasdiya helps your care team think about your admission by comparing it with many past hospital stays. It does not decide anything. Every decision about your care is made by a person, and anything you see here has been read by one of them first.")}
       </Banner>
     </div>
   );

@@ -118,7 +118,7 @@ def templates_for(incident: dict) -> dict:
         "To: Saudi Data & AI Authority (SDAIA), National Data Management Office",
         "",
         f"Controller: {tenant}",
-        "Processor: ESAP Clinical AI",
+        "Processor: ESAP (Rasdiya)",
         f"Date and time the breach was discovered: {aware} (UTC)",
         f"Description: {incident['detail']}",
         f"Categories of personal data: {cats}",

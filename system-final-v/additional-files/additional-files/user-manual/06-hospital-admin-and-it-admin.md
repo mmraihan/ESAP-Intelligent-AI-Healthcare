@@ -172,8 +172,8 @@ The structure every scope points at: *Unit: 4-West* on a nurse's account means a
 - **The permissions matrix**, switchable between **Clinical roles** and **Administrative**. It
   is drawn from the same rules the server enforces, so it cannot drift from real behaviour.
   Grades: ● full · ◐ scoped · △ needs a second approver · ⚡ break-glass only · ○ none.
-- **Local job titles**: how your titles map to ESAP roles and HL7 role codes, with headcounts.
-  **Map a job title** → your title, ESAP role, default scope → **Save mapping**. New starters
+- **Local job titles**: how your titles map to Rasdiya roles and HL7 role codes, with headcounts.
+  **Map a job title** → your title, Rasdiya role, default scope → **Save mapping**. New starters
   with that title are then provisioned automatically, so map conservatively. An IT Admin can
   only map titles to administrative roles (*Clinical roles are not offered here*).
 - **Tenant policy:**
@@ -194,10 +194,10 @@ Each integration shows **what it is doing now**, not just whether it was configu
 |---|---|
 | **Single sign-on** (OIDC / SAML) | Staff sign in with their hospital identity |
 | **SCIM provisioning** | Accounts are created and deactivated automatically |
-| **SMART on FHIR launch** | ESAP opens inside the EHR with the patient in context |
+| **SMART on FHIR launch** | Rasdiya opens inside the EHR with the patient in context |
 | **HL7v2 ADT feed** | An admission message (A01) creates an encounter and **sets t₀ from the admit timestamp**; A02 updates the location, A03 closes it |
 | **FHIR R4 read API** | Reads problem lists, medications and labs |
-| **Outbound webhooks** | Sends ESAP's own events (for example, a result acknowledged) to your systems |
+| **Outbound webhooks** | Sends Rasdiya's own events (for example, a result acknowledged) to your systems |
 
 - **Tiles:** Configured · Not yet configured · Last connection test · Last ETL refresh.
 - **Configure** opens a form:
@@ -210,7 +210,7 @@ Each integration shows **what it is doing now**, not just whether it was configu
 - **Test** (on configured integrations) and **Test all connections** report what the server
   actually found. No real hospital systems are connected in this build, so expect
   *unverified* or *not configured*.
-- ESAP **reads** from your systems and never writes to the EHR; the only thing it sends out
+- Rasdiya **reads** from your systems and never writes to the EHR; the only thing it sends out
   is its own webhook events.
 
 ---
@@ -285,12 +285,12 @@ your record has them), your MRN, the organisation holding the record, and an opt
 
 > **Your plan sets how far transfers reach.** Free and Pro plans have no cross-organisation
 > transfer (*"Cross-organisation record transfer is not included in your plan"*); Pilot and
-> Essential allow ESAP-to-ESAP transfers; Professional and Enterprise add TEFCA / external EHR
+> Essential allow Rasdiya-to-Rasdiya transfers; Professional and Enterprise add TEFCA / external EHR
 > transfers. The Free plan also runs only M-02, M-03 and M-05.
 
 **Screen reference:** tiles *Awaiting a decision · Below the match threshold · Delivered this
 month · Rejected*; tabs **Needs a decision** and **All transfers**; and two explainers, **The
-two paths** (a fast structured path between ESAP hospitals, and the national TEFCA network)
+two paths** (a fast structured path between Rasdiya hospitals, and the national TEFCA network)
 and **What a transfer never does** (move a record without a consent basis, link on name and
 date of birth alone, or reopen the t₀ cut).
 

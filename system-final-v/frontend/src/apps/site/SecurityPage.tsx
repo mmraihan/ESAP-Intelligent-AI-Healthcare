@@ -20,7 +20,7 @@ const CDS_CRITERIA = [
   {
     n: 1,
     criterion: "Not intended to acquire, process or analyse a medical image or a signal from an in-vitro diagnostic device",
-    how: "ESAP consumes structured admission data and free text. It does not read images, waveforms or device signals.",
+    how: "Rasdiya consumes structured admission data and free text. It does not read images, waveforms or device signals.",
   },
   {
     n: 2,
@@ -132,7 +132,7 @@ export function SecurityPage() {
       </section>
 
       <Banner tone="accent" icon={<ScaleIcon size={18} />} title={t("Regulatory position: designed as decision support, not reviewed by a regulator")}>
-        {t("The interface is designed around the US FDA’s non-device clinical decision support criteria. That is a design constraint, not a legal opinion or a clearance. No regulator has reviewed ESAP, and the Saudi SFDA determination has not been made.")}
+        {t("The interface is designed around the US FDA’s non-device clinical decision support criteria. That is a design constraint, not a legal opinion or a clearance. No regulator has reviewed Rasdiya, and the Saudi SFDA determination has not been made.")}
       </Banner>
 
       <section className="stack" style={{ gap: 14 }}>

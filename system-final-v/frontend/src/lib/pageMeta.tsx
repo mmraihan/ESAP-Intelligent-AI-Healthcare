@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ORIGIN = "https://rasdiya.health";
-const SITE = "ESAP Clinical AI";
+const SITE = "Rasdiya";
 
 const PUBLIC: Record<string, string> = {
   "/": "Decision support at hospital intake",

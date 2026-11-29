@@ -26,11 +26,11 @@ const INTEGRATIONS: { key: IntegrationKey; name: string; what: string; detail: s
     detail: "Signs staff in through your identity provider rather than a local password.", icon: <KeyIcon size={18} /> },
   { key: "scim", name: "SCIM provisioning", what: "Accounts are created and deactivated automatically",
     detail: "Users and groups sync from your directory; the role comes from the job-title mapping.", icon: <UsersIcon size={18} /> },
-  { key: "smart", name: "SMART on FHIR launch", what: "ESAP opens inside the EHR with the patient in context",
+  { key: "smart", name: "SMART on FHIR launch", what: "Rasdiya opens inside the EHR with the patient in context",
     detail: "Registered with your EHR vendor; needs the client registration from your EHR team.", icon: <LinkIcon size={18} /> },
   { key: "adt", name: "HL7v2 ADT feed", what: "Admissions trigger an encounter automatically",
     detail: "A01/A02/A03 messages on MLLP. An A01 creates the encounter and sets t₀ from the admit timestamp.", icon: <ActivityIcon size={18} /> },
-  { key: "fhir", name: "FHIR R4 read API", what: "ESAP pulls problem lists, medications and labs",
+  { key: "fhir", name: "FHIR R4 read API", what: "Rasdiya pulls problem lists, medications and labs",
     detail: "Backend services auth, read-only scopes: Patient, Condition, MedicationRequest, Observation.", icon: <ServerIcon size={18} /> },
   { key: "webhook", name: "Outbound webhooks", what: "Assessment events pushed to your systems",
     detail: "Sends assessment.completed and result.acknowledged events to an endpoint you register.", icon: <GlobeIcon size={18} /> },
@@ -139,7 +139,7 @@ export function AdminIntegrations() {
       <PageHeader
         eyebrow="IT admin"
         title="Integrations"
-        lede="How ESAP connects to the rest of your estate. Each row shows what it is actually doing right now, not just whether someone configured it once."
+        lede="How Rasdiya connects to the rest of your estate. Each row shows what it is actually doing right now, not just whether someone configured it once."
         actions={<Button icon={<RefreshIcon size={15} />} disabled={testing} onClick={() => void testAll()}>{testing ? "Testing…" : "Test all connections"}</Button>}
       />
 
@@ -150,9 +150,9 @@ export function AdminIntegrations() {
         <StatTile label="Last ETL refresh" value={ago(tenant.lastEtlRefresh)} icon={<ServerIcon size={15} />} hint="Nightly cohort refresh from your data warehouse" />
       </div>
 
-      <Banner tone="accent" title="ESAP reads; it does not write to your EHR">
+      <Banner tone="accent" title="Rasdiya reads; it does not write to your EHR">
         Every integration on this page is read-only against your systems except the outbound webhook,
-        which pushes ESAP&rsquo;s own events. Nothing ESAP produces is written back into a patient record
+        which pushes Rasdiya&rsquo;s own events. Nothing Rasdiya produces is written back into a patient record
         unless you explicitly build that yourself on the webhook.
       </Banner>
 
@@ -189,7 +189,7 @@ export function AdminIntegrations() {
       <Card title="What t₀ is derived from" subtitle="The single most important integration detail">
         <p className="prose" style={{ margin: 0 }}>
           t₀ — the cut every model respects — is taken from the <strong>admit timestamp on the A01 ADT
-          message</strong>, not from when ESAP happened to receive it. If your interface engine buffers
+          message</strong>, not from when Rasdiya happened to receive it. If your interface engine buffers
           messages, a delayed A01 still produces a correct cut; a clock-skewed one does not. The audit
           log records both the admit time and the receipt time so a discrepancy is visible rather than
           silent.

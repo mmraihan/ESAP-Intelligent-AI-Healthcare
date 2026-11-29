@@ -138,7 +138,7 @@ The patients assigned to you this shift, led by what each still needs.
 - ICU, mortality and readmission bars. If the intake is incomplete: **No estimate yet** with a
   **Finish it** link.
 - A **task list**, kept on the server. Tick a task to mark it done, or tick again to reopen
-  it; who ticked it is recorded and shown. ESAP suggests tasks from the chart (*Prior history
+  it; who ticked it is recorded and shown. Rasdiya suggests tasks from the chart (*Prior history
   missing — ask on the ward round*, *Intake incomplete — no estimate yet*, *High ICU estimate
   — flag on handoff*); **Add a task for this patient** adds your own.
 - The calibration badge and the buttons **Vitals**, **Escalate** and **Open**.

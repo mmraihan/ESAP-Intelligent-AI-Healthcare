@@ -27,7 +27,7 @@ export function VerifyEmailPage() {
     sent.current = true;
     api.post<{ verified: boolean; email: string; already: boolean }>("/api/v1/auth/email/verify", { token }, { anonymous: true })
       .then((r) => setView({ kind: "done", email: r.email, already: r.already }))
-      .catch((err) => setView({ kind: "failed", message: err instanceof ApiError ? err.message : t("Could not reach the ESAP API.") }));
+      .catch((err) => setView({ kind: "failed", message: err instanceof ApiError ? err.message : t("Could not reach the Rasdiya API.") }));
   }, [token]);
 
   return (
