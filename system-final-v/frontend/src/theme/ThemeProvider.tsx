@@ -18,6 +18,8 @@ type ThemeContextValue = {
   mode: ThemeMode;
   /** What is actually on screen right now — "system" resolved against the OS. */
   resolved: "light" | "dark";
+  /** What the operating system asks for, whatever mode is chosen. */
+  os: "light" | "dark";
   setMode: (mode: ThemeMode) => void;
   /** Cycles light → dark → system, for the single-button toggle in the top bar. */
   cycle: () => void;
@@ -72,6 +74,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     () => ({
       mode,
       resolved: mode === "system" ? (osDark ? "dark" : "light") : mode,
+      os: osDark ? "dark" : "light",
       setMode,
       cycle,
     }),

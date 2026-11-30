@@ -9,7 +9,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useSession } from "@/lib/session";
-import { currentLang, t } from "@/i18n";
+import { currentLang, t, tServer } from "@/i18n";
 import { Banner, Select, Toggle, cx } from "@/components/ui/primitives";
 import { AlertIcon, ArrowRight, CheckIcon, EyeIcon, EyeOffIcon, HeartPulseIcon, ShieldIcon, StethoscopeIcon } from "@/components/ui/icons";
 import { ApiError, NetworkError, api } from "@/api/client";
@@ -108,7 +108,7 @@ export function SignupPage() {
 
   const failure = error && (
     <div className="auth-shake">
-      <Banner tone="critical" icon={<AlertIcon size={16} />} title={t("Could not create the account")}>{error}</Banner>
+      <Banner tone="critical" icon={<AlertIcon size={16} />} title={t("Could not create the account")}>{tServer(error)}</Banner>
     </div>
   );
 

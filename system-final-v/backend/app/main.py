@@ -101,6 +101,10 @@ async def attach_request_id(request: Request, call_next):
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Cache-Control", "no-store")
+    # QA G8 (30 Nov 2026): the website sent HSTS but the API did not. Only when the
+    # deployment is served over https (ESAP_COOKIE_SECURE), so local http dev is unaffected.
+    if settings().cookie_secure:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
     return response
 
 

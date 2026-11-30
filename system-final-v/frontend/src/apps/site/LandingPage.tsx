@@ -27,6 +27,7 @@ import { HeartMonitor } from "@/components/ui/HeartMonitor";
 import { SiteFooter, SiteHeader } from "./SiteLayout";
 import { CareStory } from "./CareStory";
 import { ProductExplode } from "./ProductExplode";
+import { SIGNUP_OPEN, SIGNUP_PATH } from "@/lib/signup";
 import {
   ActivityIcon, ArrowRight, BedIcon, BookIcon, BuildingIcon, ChartIcon, CheckIcon, ChevronDown, ClockIcon,
   FileIcon, FlaskIcon, GlobeIcon, HeartPulseIcon, InfoIcon, LockIcon, PillIcon, RefreshIcon, ScaleIcon,
@@ -577,8 +578,8 @@ export function LandingPage() {
             </p>
             <div className="au-cta-row au-rise" style={{ "--i": 4 } as CSSProperties}>
               <Magnetic>
-                <Link to="/signup" className="pub-btn pub-btn-primary">
-                  <ArrowRight size={16} className="pub-arrow" /> {t("Try it on your own cases")}
+                <Link to={SIGNUP_PATH} className="pub-btn pub-btn-primary">
+                  <ArrowRight size={16} className="pub-arrow" /> {t(SIGNUP_OPEN ? "Try it on your own cases" : "Join the waitlist")}
                 </Link>
               </Magnetic>
               <Link to="/evidence" className="pub-btn pub-btn-outline">
@@ -813,8 +814,8 @@ export function LandingPage() {
           <h2 className="au-h2 au-final-title">{em("Start where it **costs nothing.**")}</h2>
           <p className="au-lede">{t("Run it on your own cases today. Bring it to the ward when the evidence convinces you.")}</p>
           <div className="au-cta-row">
-            <Link to="/signup" className="pub-btn pub-btn-primary">
-              {t("Create a free account")} <ArrowRight size={15} className="pub-arrow" />
+            <Link to={SIGNUP_PATH} className="pub-btn pub-btn-primary">
+              {t(SIGNUP_OPEN ? "Create a free account" : "Join the waitlist")} <ArrowRight size={15} className="pub-arrow" />
             </Link>
             <Link to="/pricing" className="pub-btn pub-btn-outline">{t("See pricing")}</Link>
           </div>

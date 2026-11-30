@@ -11,7 +11,7 @@ import { Toast } from "@/components/ui/overlays";
 import { TrashIcon } from "@/components/ui/icons";
 import { act, isLive } from "@/api/actions";
 import { api } from "@/api/client";
-import { dateTimeLabel } from "@/lib/format";
+import { riyadhDateTimeLabel } from "@/lib/format";
 import { useSession } from "@/lib/session";
 
 type Rule = { rule: string; table: string; cutoff: string; deleted: number; tenantId?: string };
@@ -60,13 +60,13 @@ export function RetentionCard() {
         {last ? (
           <>
             <p className="muted" style={{ margin: 0 }}>
-              Last run {dateTimeLabel(last.runAt)} ({last.trigger === "schedule" ? "scheduled" : `by ${last.by}`}) · <span className="tnum">{last.totalDeleted}</span> deleted
+              Last run {riyadhDateTimeLabel(last.runAt)} ({last.trigger === "schedule" ? "scheduled" : `by ${last.by}`}) · <span className="tnum">{last.totalDeleted}</span> deleted
             </p>
             <table className="data-table">
               <thead><tr><th>Rule</th><th>Older than</th><th className="num">Deleted</th></tr></thead>
               <tbody>
                 {last.rules.map((r, i) => (
-                  <tr key={i}><td>{r.rule}</td><td className="tnum">{dateTimeLabel(r.cutoff)}</td><td className="num tnum">{r.deleted}</td></tr>
+                  <tr key={i}><td>{r.rule}</td><td className="tnum">{riyadhDateTimeLabel(r.cutoff)}</td><td className="num tnum">{r.deleted}</td></tr>
                 ))}
               </tbody>
             </table>

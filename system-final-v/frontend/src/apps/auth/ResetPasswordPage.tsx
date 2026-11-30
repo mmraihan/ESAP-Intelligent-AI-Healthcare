@@ -6,7 +6,7 @@
  */
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { t } from "@/i18n";
+import { t, tServer } from "@/i18n";
 import { Banner } from "@/components/ui/primitives";
 import { ArrowRight, LockIcon, ShieldIcon } from "@/components/ui/icons";
 import { ApiError, api } from "@/api/client";
@@ -49,7 +49,7 @@ export function ResetPasswordPage() {
         </div>
 
         {!token && <Banner tone="warning" title={t("This page needs the link from your email")}>{t("Open the reset link from the email again, or ask for a new one on the sign-in page.")}</Banner>}
-        {error && <Banner tone="critical" title={t("That did not work")}>{error}</Banner>}
+        {error && <Banner tone="critical" title={t("That did not work")}>{tServer(error)}</Banner>}
 
         {done ? (
           <>

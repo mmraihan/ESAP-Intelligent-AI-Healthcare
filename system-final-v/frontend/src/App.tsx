@@ -36,6 +36,7 @@ import { InviteAcceptPage } from "@/apps/auth/InviteAcceptPage";
 import { CaregiverAcceptPage } from "@/apps/auth/CaregiverAcceptPage";
 import { ResetPasswordPage } from "@/apps/auth/ResetPasswordPage";
 import { VerifyEmailPage } from "@/apps/auth/VerifyEmailPage";
+import { SIGNUP_OPEN } from "@/lib/signup";
 
 /**
  * The demo role picker's route. Set VITE_DEMO_ACCESS_PATH in a gitignored
@@ -354,7 +355,8 @@ export function App() {
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
+      {/* Sign-up is on hold: /signup goes to the waitlist unless VITE_SIGNUP_OPEN is set. */}
+      <Route path="/signup" element={SIGNUP_OPEN ? <SignupPage /> : <Navigate to="/waitlist" replace />} />
       <Route path="/billing/success" element={<BillingSuccessPage />} />
       {/* Unlisted demo role picker — exists only when VITE_DEMO_ACCESS_PATH is set. */}
       {DEMO_ACCESS_PATH && (
@@ -404,6 +406,7 @@ export function App() {
       <Route path="/admin/org" element={<Admin><AdminOrg /></Admin>} />
 
       {/* Platform ops console */}
+      <Route path="/ops" element={<Navigate to="/ops/fleet" replace />} />
       <Route path="/ops/fleet" element={<Ops><OpsFleet /></Ops>} />
       <Route path="/ops/provision" element={<Ops><OpsProvision /></Ops>} />
       <Route path="/ops/tenants/:id" element={<Ops><OpsTenantDetail /></Ops>} />

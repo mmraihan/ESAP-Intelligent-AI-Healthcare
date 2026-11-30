@@ -13,6 +13,8 @@ import { BILLING_EMAIL, MailLink, SUPPORT_EMAIL } from "@/lib/contact";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { cx } from "@/components/ui/primitives";
 import { LanguageToggle, t } from "@/i18n";
+import { SIGNUP_OPEN, SIGNUP_PATH } from "@/lib/signup";
+import { useSession } from "@/lib/session";
 import { MenuIcon, XIcon } from "@/components/ui/icons";
 import "@/styles/site-art.css";
 
@@ -73,7 +75,7 @@ export function SiteHeader() {
           <span className="pub-nav-lang"><LanguageToggle compact /></span>
           <ThemeToggle compact />
           <Link to="/login" className="pub-btn pub-btn-outline pub-btn-sm pub-nav-signin">{t("Sign in")}</Link>
-          <Link to="/signup" className="pub-btn pub-btn-primary pub-btn-sm">{t("Try it free")}</Link>
+          <Link to={SIGNUP_PATH} className="pub-btn pub-btn-primary pub-btn-sm">{t(SIGNUP_OPEN ? "Try it free" : "Join the waitlist")}</Link>
           <button
             type="button"
             className="pub-menu-btn"
@@ -93,7 +95,7 @@ export function SiteHeader() {
             <LanguageToggle compact />
             <ThemeToggle compact />
             <Link to="/login" className="pub-btn pub-btn-outline">{t("Sign in")}</Link>
-            <Link to="/signup" className="pub-btn pub-btn-primary">{t("Try it free")}</Link>
+            <Link to={SIGNUP_PATH} className="pub-btn pub-btn-primary">{t(SIGNUP_OPEN ? "Try it free" : "Join the waitlist")}</Link>
           </div>
         </nav>
       )}
@@ -102,6 +104,9 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  // /help, /models and /patient/sharing need a sign-in, so a visitor who is not
+  // signed in gets the public page that covers the same ground (QA G6, 30 Nov 2026).
+  const signedIn = useSession((s) => s.authenticated);
   return (
     <footer className="pub-foot">
       <div className="pub-wrap">
@@ -119,13 +124,13 @@ export function SiteFooter() {
             </nav>
             <nav aria-label="For clinicians">
               <strong>{t("For clinicians")}</strong>
-              <Link to="/help">{t("How to read a result")}</Link>
-              <Link to="/models">{t("Model basis")}</Link>
+              <Link to={signedIn ? "/help" : "/faq#how-accurate"}>{t("How to read a result")}</Link>
+              <Link to={signedIn ? "/models" : "/evidence"}>{t("Model basis")}</Link>
             </nav>
             <nav aria-label="For patients">
               <strong>{t("For patients")}</strong>
               <Link to="/welcome">{t("Patient portal")}</Link>
-              <Link to="/patient/sharing">{t("Your data rights")}</Link>
+              <Link to={signedIn ? "/patient/sharing" : "/privacy#rights"}>{t("Your data rights")}</Link>
             </nav>
             <nav aria-label="Help">
               <strong>{t("Help")}</strong>

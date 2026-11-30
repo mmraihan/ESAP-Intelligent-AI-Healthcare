@@ -81,6 +81,30 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return interpolate(s, vars);
 }
 
+/** Server messages that carry a number, matched so the Arabic can carry it too. */
+const SERVER_PATTERNS: [RegExp, string, string][] = [
+  [/^Too many wrong attempts\. Sign-in for this address is locked for (\d+) more minutes?\. You can reset your password instead\.$/,
+    "Too many wrong attempts. Sign-in for this address is locked for {n} more minutes. You can reset your password instead.", "n"],
+  [/^You were signed out after (\d+) minutes without activity\.$/,
+    "You were signed out after {n} minutes without activity.", "n"],
+];
+
+/**
+ * Translate a message that came from the API (QA G2, 30 Nov 2026). The server
+ * answers in English, so an Arabic sign-in page used to show "Email or password
+ * is incorrect." under an Arabic heading. Known messages are translated; any
+ * other message is shown as the server wrote it.
+ */
+export function tServer(message: string): string {
+  if (current !== "ar") return message;
+  if (message in AR) return AR[message];
+  for (const [re, key, name] of SERVER_PATTERNS) {
+    const m = re.exec(message);
+    if (m && key in AR) return interpolate(AR[key], { [name]: m[1] });
+  }
+  return message;
+}
+
 /**
  * Render a translated string that carries **bold** spans. Word order differs
  * between English and Arabic, so emphasis lives inside the translated sentence

@@ -14,7 +14,7 @@ const OPTIONS: { value: ThemeMode; label: string; icon: JSX.Element }[] = [
 ];
 
 export function ThemeToggle({ compact }: { compact?: boolean }) {
-  const { mode, resolved, setMode } = useTheme();
+  const { mode, os, setMode } = useTheme();
   return (
     <div className={`theme-toggle${compact ? " is-compact" : ""}`} role="radiogroup" aria-label={t("Colour theme")}>
       {OPTIONS.map((o) => (
@@ -30,7 +30,7 @@ export function ThemeToggle({ compact }: { compact?: boolean }) {
             if (!e.clientX && !e.clientY) setMode(o.value);
             else switchTheme(o.value, setMode, { x: e.clientX, y: e.clientY });
           }}
-          title={o.value === "system" ? t("Follow the operating system (currently {mode})", { mode: t(resolved === "dark" ? "Dark" : "Light") }) : t(o.label)}
+          title={o.value === "system" ? t("Follow the operating system (currently {mode})", { mode: t(os === "dark" ? "Dark" : "Light") }) : t(o.label)}
         >
           {o.icon}
           {!compact && <span>{t(o.label)}</span>}

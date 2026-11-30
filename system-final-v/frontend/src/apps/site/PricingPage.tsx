@@ -22,6 +22,7 @@ import { t, tl } from "@/i18n";
 import { BILLING_EMAIL, MailLink } from "@/lib/contact";
 import { SiteLayout } from "./SiteLayout";
 import { PricingArt } from "./SiteArt";
+import { SIGNUP_OPEN } from "@/lib/signup";
 import { CheckIcon, LockIcon, ScaleIcon, ShieldIcon } from "@/components/ui/icons";
 
 const NEVER_GATED = [
@@ -85,7 +86,7 @@ export function PricingPage() {
   async function choose(tier: string) {
     const paid = (tier === "pro" && individual) || (["pilot", "essential", "professional"].includes(tier) && hospitalBuyer);
     if (!paid) {
-      if (tier === "free" || tier === "pro") nav(authenticated ? ROLES[role].home : tier === "pro" ? "/signup?plan=pro" : "/signup");
+      if (tier === "free" || tier === "pro") nav(authenticated ? ROLES[role].home : !SIGNUP_OPEN ? "/waitlist" : tier === "pro" ? "/signup?plan=pro" : "/signup");
       else nav("/waitlist");
       return;
     }

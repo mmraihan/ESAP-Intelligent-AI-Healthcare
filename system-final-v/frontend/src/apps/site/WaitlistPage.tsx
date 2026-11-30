@@ -11,6 +11,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { SiteLayout } from "./SiteLayout";
+import { SIGNUP_OPEN } from "@/lib/signup";
 import { WaitlistPath } from "./SiteArt";
 import { HeartMonitor } from "@/components/ui/HeartMonitor";
 import { ApiError, NetworkError } from "@/api/client";
@@ -103,9 +104,11 @@ export function WaitlistPage() {
               ))}
             </ul>
             <p className="wl-fine">
-              {tl("Decision support, not diagnosis. Want to try it on your own cases now? {signup}.", {
-                signup: <Link to="/signup" className="auth-link is-inline">{t("Create a free individual seat")}</Link>,
-              })}
+              {SIGNUP_OPEN
+                ? tl("Decision support, not diagnosis. Want to try it on your own cases now? {signup}.", {
+                    signup: <Link to="/signup" className="auth-link is-inline">{t("Create a free individual seat")}</Link>,
+                  })
+                : t("Decision support, not diagnosis.")}
             </p>
             <WaitlistPath />
           </div>

@@ -18,6 +18,7 @@ import { ChevronDown, LinkIcon, MailIcon, SearchIcon, SparkIcon, XIcon } from "@
 import { t, tl } from "@/i18n";
 import { BILLING_EMAIL, MailLink, SUPPORT_EMAIL } from "@/lib/contact";
 import { SiteLayout } from "./SiteLayout";
+import { SIGNUP_OPEN } from "@/lib/signup";
 import { FaqArt } from "./SiteArt";
 import { PRICING_FAQ } from "./PricingPage";
 
@@ -158,11 +159,17 @@ const RAW: { id: string; cat: Category; q: string; text: string; a?: () => React
   {
     id: "try-it", cat: "demo",
     q: "How do I try it?",
-    text: "Create a free individual account to try it. Reviewers and pilot hospitals are given their own sign-in by the ESAP team. Hospitals can join the early-access waitlist.",
-    a: () => <p>{tl("{signup} to try it. Reviewers and pilot hospitals are given their own sign-in by the ESAP team. Hospitals can join the {waitlist}.", {
-      signup: <Link to="/signup">{t("create a free individual account")}</Link>,
-      waitlist: <Link to="/waitlist">{t("early-access waitlist")}</Link>,
-    })}</p>,
+    text: SIGNUP_OPEN
+      ? "Create a free individual account to try it. Reviewers and pilot hospitals are given their own sign-in by the ESAP team. Hospitals can join the early-access waitlist."
+      : "Sign-up is paused for now. Join the early-access waitlist and we will tell you when it opens. Reviewers and pilot hospitals are given their own sign-in by the ESAP team.",
+    a: () => <p>{SIGNUP_OPEN
+      ? tl("{signup} to try it. Reviewers and pilot hospitals are given their own sign-in by the ESAP team. Hospitals can join the {waitlist}.", {
+          signup: <Link to="/signup">{t("create a free individual account")}</Link>,
+          waitlist: <Link to="/waitlist">{t("early-access waitlist")}</Link>,
+        })
+      : tl("Sign-up is paused for now. Join the {waitlist} and we will tell you when it opens. Reviewers and pilot hospitals are given their own sign-in by the ESAP team.", {
+          waitlist: <Link to="/waitlist">{t("early-access waitlist")}</Link>,
+        })}</p>,
   },
 ];
 

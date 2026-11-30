@@ -85,6 +85,21 @@ export function dateTimeLabel(iso: string): string {
   return `${dateLabel(iso)} · ${timeLabel(iso)}`;
 }
 
+/** Saudi Arabia is UTC+3 all year (no daylight saving). */
+export const RIYADH_TZ = "Asia/Riyadh";
+
+/**
+ * Date and time in Riyadh, whatever the viewer's own clock says, marked as
+ * such — for times that must read the same for every viewer (the retention
+ * purge runs on the hospital's schedule, not the browser's).
+ */
+export function riyadhDateTimeLabel(iso: string): string {
+  const d = new Date(iso);
+  const date = d.toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric", timeZone: RIYADH_TZ });
+  const time = d.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit", timeZone: RIYADH_TZ });
+  return `${date} · ${time} ${currentLang() === "ar" ? "بتوقيت الرياض" : "Riyadh time"}`;
+}
+
 /**
  * Maps a probability to a step on the sequential ramp (§14.3). One hue, never a
  * stoplight — magnitude is carried by lightness plus the printed number.

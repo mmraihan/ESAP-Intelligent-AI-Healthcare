@@ -49,7 +49,7 @@ function saveFile(filename: string, text: string, type: string) {
 export function PatientSettings() {
   const nav = useNavigate();
   const { name, email, signOut } = useSession();
-  const { mode, setMode, resolved } = useTheme();
+  const { mode, setMode, os } = useTheme();
   const { lang, setLang } = useLangStore();
   const { settings: prefs, save } = useSettings<Prefs>("patient_prefs", PREF_DEFAULTS);
   const [deleting, setDeleting] = useState(false);
@@ -137,7 +137,7 @@ export function PatientSettings() {
 
         <Field
           label={t("Light or dark")}
-          hint={t("“System” follows whatever your phone or computer is set to — currently {mode}.", { mode: t(resolved === "dark" ? "Dark" : "Light") })}
+          hint={t("“System” follows whatever your phone or computer is set to — currently {mode}.", { mode: t(os === "dark" ? "Dark" : "Light") })}
         >
           <SegmentedControl
             ariaLabel={t("Colour theme")}

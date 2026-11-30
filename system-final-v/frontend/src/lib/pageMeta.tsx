@@ -5,6 +5,7 @@
  */
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { t } from "@/i18n";
 
 const ORIGIN = "https://rasdiya.health";
 const SITE = "Rasdiya";
@@ -21,18 +22,42 @@ const PUBLIC: Record<string, string> = {
   "/terms": "Terms of service",
 };
 
+/**
+ * First match wins, so a screen's own title comes before its area's fallback.
+ * Every screen in a console gets its own title (QA G4, 30 Nov 2026): one title
+ * per area made the tabs and the browser history impossible to tell apart.
+ */
 const SECTIONS: [string, string][] = [
   ["/login", "Sign in"], ["/signup", "Create an account"], ["/reset-password", "Reset your password"],
   ["/invite/", "Accept an invitation"], ["/caregiver/", "Carer access"], ["/welcome", "Welcome"],
+  // Real pages that used to fall through to "Page not found" (QA G3).
+  ["/demo-role", "Sign in as any role"], ["/billing/success", "Payment received"], ["/verify-email", "Verify your email"],
   ["/doctor/worklist", "Worklist"], ["/doctor/encounters/new", "New encounter"], ["/doctor/discharge", "Discharge planning"],
-  ["/doctor/encounters/", "Encounter"], ["/nurse/", "Nursing"], ["/models", "Model basis"], ["/help", "Help"],
-  ["/admin/", "Hospital admin"], ["/ops/", "Platform operations"], ["/patient/", "Patient portal"],
+  ["/doctor/encounters/", "Encounter"],
+  ["/nurse/roster", "Unit risk roster"], ["/nurse/my-patients", "My patients"], ["/nurse/triage", "Triage"],
+  ["/nurse/handoff", "Handoff summary"], ["/nurse/encounters/new", "Admit a patient"], ["/nurse/encounters/", "Encounter"],
+  ["/nurse/", "Nursing"],
+  ["/models", "Model basis"], ["/help", "Help"],
+  ["/admin/home", "Hospital admin"], ["/admin/roster", "Roster"], ["/admin/invites", "Invites"],
+  ["/admin/facilities", "Facilities & units"], ["/admin/roles", "Roles & scopes"], ["/admin/integrations", "Integrations"],
+  ["/admin/models", "Model & display"], ["/admin/org", "Org settings"], ["/admin/usage", "Usage & outcomes"],
+  ["/admin/fairness", "Fairness audit"], ["/admin/interop", "Interop & transfer"], ["/admin/audit", "Audit log"],
+  ["/admin/billing", "Billing"], ["/admin/", "Hospital admin"],
+  ["/ops/fleet", "Fleet dashboard"], ["/ops/provision", "Provisioning wizard"], ["/ops/incidents", "Incidents"],
+  ["/ops/rollout", "Model rollout"], ["/ops/config", "Global config"], ["/ops/plans", "Plan catalog"],
+  ["/ops/waitlist", "Waitlist"], ["/ops/users", "All users"], ["/ops/support", "Support tickets"],
+  ["/ops/announcements", "Announcements"], ["/ops/break-glass", "Break-glass"], ["/ops/audit", "Platform audit log"],
+  ["/ops/tenants/", "Tenant"], ["/ops", "Platform operations"],
+  ["/patient/home", "My health"], ["/patient/intake", "Tell us how you feel"], ["/patient/previsit", "Ready to share"],
+  ["/patient/results", "My results"], ["/patient/records", "My records"], ["/patient/sharing", "Share & consent"],
+  ["/patient/care-team", "Care team"], ["/patient/family", "Family access"], ["/patient/settings", "Settings"],
+  ["/patient/", "Patient portal"],
   ["/design", "Design system"], ["/account", "Account and security"], ["/support", "Help and support"],
 ];
 
-function titleFor(pathname: string): { title: string; indexable: boolean } {
+export function titleFor(pathname: string): { title: string; indexable: boolean } {
   if (pathname in PUBLIC) return { title: PUBLIC[pathname], indexable: true };
-  const hit = SECTIONS.find(([p]) => pathname === p || pathname.startsWith(p));
+  const hit = SECTIONS.find(([p]) => pathname === p || pathname.startsWith(p.endsWith("/") ? p : `${p}/`));
   return { title: hit ? hit[1] : "Page not found", indexable: false };
 }
 
@@ -48,7 +73,10 @@ function setMeta(selector: string, create: () => HTMLElement, apply: (el: HTMLEl
 export function PageMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const { title, indexable } = titleFor(pathname);
+    const { title: en, indexable } = titleFor(pathname);
+    // Arabic tab titles on the pages that are shown in Arabic (QA L6); t() is
+    // English everywhere else, so the consoles keep English titles.
+    const title = t(en);
     document.title = `${title} · ${SITE}`;
     const canonical = `${ORIGIN}${pathname === "/product" ? "/" : pathname}`;
     setMeta('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }),

@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { t } from "@/i18n";
+import { t, tServer } from "@/i18n";
 import { Banner } from "@/components/ui/primitives";
 import { ArrowRight, MailIcon } from "@/components/ui/icons";
 import { ApiError, api } from "@/api/client";
@@ -52,7 +52,7 @@ export function VerifyEmailPage() {
         {view.kind === "failed" && (
           <>
             <Banner tone="warning" title={token ? t("That did not work") : t("This page needs the link from your email")}>
-              {view.message || t("Open the confirmation link from the email again, or ask for a new one from your account page.")}
+              {(view.message && tServer(view.message)) || t("Open the confirmation link from the email again, or ask for a new one from your account page.")}
             </Banner>
             <p className="auth-sub">
               {t("Still stuck? Write to")} <MailLink address={SUPPORT_EMAIL} />.

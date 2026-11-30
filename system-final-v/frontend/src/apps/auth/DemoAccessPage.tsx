@@ -16,7 +16,7 @@ import { ROLES, type RoleCode } from "@/lib/rbac";
 import { DEMO_PASSWORD, useSession } from "@/lib/session";
 import { api } from "@/api/client";
 import { DEMO_IDENTITY, mergeDemoAccounts } from "@/mock/db";
-import { LanguageToggle, t } from "@/i18n";
+import { LanguageToggle, t, tServer } from "@/i18n";
 import { BrandMark } from "@/components/shell/AppShell";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { DemoBadge } from "@/components/ui/domain";
@@ -103,7 +103,7 @@ export function DemoAccessPage() {
             </p>
           </div>
 
-          {error ? <Banner tone="critical" icon={<ShieldIcon size={16} />} title={t("Could not sign in")}>{error}</Banner> : null}
+          {error ? <Banner tone="critical" icon={<ShieldIcon size={16} />} title={t("Could not sign in")}>{tServer(error)}</Banner> : null}
 
           {!available ? (
             <Banner tone="warning" icon={<AlertIcon size={16} />} title={t("Demo accounts are switched off")}>

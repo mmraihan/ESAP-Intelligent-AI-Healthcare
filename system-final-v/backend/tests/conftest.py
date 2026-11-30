@@ -12,6 +12,8 @@ TMP = Path(tempfile.mkdtemp(prefix="esap-test-"))
 os.environ["ESAP_DB_PATH"] = str(TMP / "test.db")
 os.environ["MODEL_MODE"] = "stub"
 os.environ["ESAP_SECRET"] = "test-secret-not-a-real-key"
+# Sign-up is closed in production by default; the suite exercises the sign-up flow.
+os.environ.setdefault("ESAP_SIGNUP_OPEN", "1")
 
 from fastapi.testclient import TestClient  # noqa: E402
 

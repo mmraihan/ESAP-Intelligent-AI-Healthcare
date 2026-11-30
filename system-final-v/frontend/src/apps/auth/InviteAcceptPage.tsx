@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ROLES, type RoleCode } from "@/lib/rbac";
 import { useSession } from "@/lib/session";
-import { LanguageToggle, t } from "@/i18n";
+import { LanguageToggle, t, tServer } from "@/i18n";
 import { BrandMark } from "@/components/shell/AppShell";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { DemoBadge, RoleBadge, ScopeChip } from "@/components/ui/domain";
@@ -164,7 +164,7 @@ export function InviteAcceptPage() {
                   <Banner tone="warning" icon={<LockIcon size={16} />} title={t("Hospital single sign-on is not connected here yet")}>
                     {t("Set a password for now. When your hospital connects single sign-on, you will be able to switch to it.")}
                   </Banner>
-                  {error && <Banner tone="critical" icon={<AlertIcon size={16} />} title={t("Could not create the account")}>{error}</Banner>}
+                  {error && <Banner tone="critical" icon={<AlertIcon size={16} />} title={t("Could not create the account")}>{tServer(error)}</Banner>}
                   <Field label={t("Your name")} required>
                     <TextInput value={name} onChange={(e) => setName(e.currentTarget.value)} />
                   </Field>

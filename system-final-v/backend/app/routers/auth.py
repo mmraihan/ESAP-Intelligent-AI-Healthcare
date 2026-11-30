@@ -302,6 +302,8 @@ def signup(body: SignupRequest, background: BackgroundTasks):
     A self-serve account lands in the individual tenant on a clinical role. A
     signup form cannot mint an admin or platform role; those arrive by invite.
     """
+    if not settings().signup_open:
+        raise ApiError(403, "Sign-up is paused for now. Please join the waitlist at rasdiya.health/waitlist.")
     email = body.email.strip().lower()
     if db.connect().execute("SELECT 1 FROM credentials WHERE email=?", (email,)).fetchone():
         raise ApiError(409, "An account with that email already exists.")

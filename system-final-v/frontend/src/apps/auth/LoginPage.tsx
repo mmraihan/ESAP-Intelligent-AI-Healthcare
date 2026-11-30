@@ -13,11 +13,12 @@ import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ROLES } from "@/lib/rbac";
 import { useSession } from "@/lib/session";
-import { currentLang, t } from "@/i18n";
+import { currentLang, t, tServer } from "@/i18n";
 import { Banner } from "@/components/ui/primitives";
 import { AlertIcon, ArrowRight, EyeIcon, EyeOffIcon, HeartPulseIcon, LockIcon, MailIcon, ShieldIcon, StethoscopeIcon } from "@/components/ui/icons";
 import { api } from "@/api/client";
 import { AuthLayout } from "./AuthLayout";
+import { SIGNUP_OPEN, SIGNUP_PATH } from "@/lib/signup";
 
 export function LoginPage() {
   const nav = useNavigate();
@@ -75,7 +76,7 @@ export function LoginPage() {
 
   const failure = error ? (
     <div key={attempt} className="auth-shake">
-      <Banner tone="critical" icon={<ShieldIcon size={16} />} title={t("Could not sign in")}>{error}</Banner>
+      <Banner tone="critical" icon={<ShieldIcon size={16} />} title={t("Could not sign in")}>{tServer(error)}</Banner>
     </div>
   ) : null;
 
@@ -151,11 +152,11 @@ export function LoginPage() {
           <div className="auth-divider">{t("New to Rasdiya?")}</div>
 
           <div className="auth-paths">
-            <button type="button" className="auth-path" onClick={() => nav("/signup")}>
+            <button type="button" className="auth-path" onClick={() => nav(SIGNUP_PATH)}>
               <span className="auth-path-icon"><StethoscopeIcon size={18} /></span>
               <span className="auth-path-text">
                 <strong>{t("Solo clinician")}</strong>
-                <small>{t("Create an individual account")}</small>
+                <small>{t(SIGNUP_OPEN ? "Create an individual account" : "Sign-up is paused. Join the waitlist")}</small>
               </span>
               <ArrowRight size={14} />
             </button>

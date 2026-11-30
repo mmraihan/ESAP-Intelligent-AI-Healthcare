@@ -157,6 +157,13 @@ class Settings:
         raw = os.environ.get("ESAP_TRUSTED_PROXIES", "")
         return frozenset(p.strip() for p in raw.split(",") if p.strip())
 
+    @property
+    def signup_open(self) -> bool:
+        """Whether public self-serve sign-up is accepted. Off by default: sign-up
+        is on hold and the site sends people to the waitlist (26 Nov 2026).
+        Invitations are not affected. Set ESAP_SIGNUP_OPEN=1 to reopen it."""
+        return _bool("ESAP_SIGNUP_OPEN", False)
+
 
 @lru_cache(maxsize=1)
 def settings() -> Settings:

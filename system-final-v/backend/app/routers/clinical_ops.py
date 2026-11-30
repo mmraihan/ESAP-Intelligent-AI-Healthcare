@@ -8,10 +8,11 @@ exists. This file is about the encounter arriving and the work around it.
 from __future__ import annotations
 
 import json
+import re
 import uuid
 
 from fastapi import APIRouter, Depends, Query, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .. import audit, db, rbac
 from ..deps import SOLO_TENANT_ID, Actor, current_actor, display_name, tenant_scope
@@ -21,6 +22,11 @@ from ..security import iso, utcnow
 from .clinical import _encounter_or_404, _in_scope, scope_encounters
 
 router = APIRouter(tags=["clinical"])
+
+#: A hospital MRN: letters and digits, optionally split by - . / _ ("MRN-401370", "SW/2026/0042").
+MRN_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._/-]{0,38}[A-Za-z0-9])?")
+#: A bed label ("4-12", "SW-1", "ICU 3B"): no leading, trailing or doubled separators.
+BED_RE = re.compile(r"[A-Za-z0-9]+(?:[ ./-][A-Za-z0-9]+)*")
 
 
 class Strict(BaseModel):
@@ -41,6 +47,33 @@ class NewEncounterRequest(Strict):
     race: str | None = None
     insurance: str | None = None
     marital_status: str | None = None
+
+    # QA G1 (30 Nov 2026): production held an email address as an MRN and as a
+    # patient name, and beds such as "-", "dd" and "4--16". Every staff list
+    # shows these fields, so they are checked here as well as in the form.
+    @field_validator("mrn")
+    @classmethod
+    def _mrn(cls, v: str) -> str:
+        v = v.strip()
+        if not MRN_RE.fullmatch(v):
+            raise ValueError("MRN can use letters, digits and - . / _ only, with no spaces or @.")
+        return v
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if "@" in v or sum(ch.isalpha() for ch in v) < 2:
+            raise ValueError("Enter the patient's name, not an email address or a code.")
+        return v
+
+    @field_validator("bed")
+    @classmethod
+    def _bed(cls, v: str) -> str:
+        v = v.strip()
+        if v and not BED_RE.fullmatch(v):
+            raise ValueError("Bed can use letters, digits, spaces and - . / , starting and ending with a letter or digit.")
+        return v
 
 
 class VitalsRequest(Strict):

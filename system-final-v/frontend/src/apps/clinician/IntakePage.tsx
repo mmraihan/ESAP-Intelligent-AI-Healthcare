@@ -31,6 +31,7 @@ import { useSession } from "@/lib/session";
 import { can } from "@/lib/rbac";
 import { myUnitId } from "@/lib/scope";
 import { dateTimeLabel } from "@/lib/format";
+import { admitFieldError } from "@/lib/patientIds";
 
 const VITALS: { key: VitalKey; label: string; unit: string }[] = [
   { key: "bp_sys", label: "Systolic BP", unit: "mmHg" },
@@ -336,6 +337,11 @@ export function IntakePage({ isNew, nurseMode }: { isNew?: boolean; nurseMode?: 
       setToast("Fill in the patient's name, MRN, unit and age to admit them first.");
       return;
     }
+    const idErrors = enc ? [] : (["name", "mrn", "bed"] as const).map((k) => admitFieldError(k, admit[k])).filter((m): m is string => Boolean(m));
+    if (idErrors.length) {
+      setToast(idErrors.join(" "));
+      return;
+    }
     if (errors.length) {
       setToast(`Fix ${errors.length === 1 ? "this value" : `these ${errors.length} values`} first: ${errors.join(" ")}`);
       return;
@@ -533,10 +539,10 @@ export function IntakePage({ isNew, nurseMode }: { isNew?: boolean; nurseMode?: 
           {!enc && (
             <Card title="Patient" subtitle="Admitting stamps t₀ — the moment every model's inputs are cut at">
               <div className="grid grid-2">
-                <Field label="Full name" required>
+                <Field label="Full name" required error={admitFieldError("name", admit.name) ?? undefined}>
                   <TextInput value={admit.name} onChange={(e) => setAdmit({ ...admit, name: e.currentTarget.value })} />
                 </Field>
-                <Field label="MRN" required>
+                <Field label="MRN" required error={admitFieldError("mrn", admit.mrn) ?? undefined}>
                   <TextInput className="mono" placeholder="MRN-" value={admit.mrn} onChange={(e) => setAdmit({ ...admit, mrn: e.currentTarget.value })} />
                 </Field>
                 <Field label="Unit" required>
@@ -544,7 +550,7 @@ export function IntakePage({ isNew, nurseMode }: { isNew?: boolean; nurseMode?: 
                     {ALL_UNITS.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                   </Select>
                 </Field>
-                <Field label="Bed">
+                <Field label="Bed" error={admitFieldError("bed", admit.bed) ?? undefined}>
                   <TextInput value={admit.bed} onChange={(e) => setAdmit({ ...admit, bed: e.currentTarget.value })} />
                 </Field>
               </div>
