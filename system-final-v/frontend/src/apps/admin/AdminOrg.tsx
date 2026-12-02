@@ -29,7 +29,9 @@ type OrgSettings = {
 };
 
 export function AdminOrg() {
-  const { tenantId } = useSession();
+  const { tenantId, role } = useSession();
+  // QA H1 (2 Dec 2026): ESAP break-glass is a clinical access policy, reserved to the Hospital Admin.
+  const canSetPolicy = role === "tenant_owner" || role === "super_admin";
   const tenant = tenantFor(tenantId);
   const { settings, save, loaded } = useSettings<OrgSettings>("org", {
     displayName: null, primaryContact: null, timezone: "America/New_York", brandingHex: tenant.brandingHex ?? "#2a6fbf",
@@ -175,6 +177,7 @@ export function AdminOrg() {
             />
             <Toggle
               checked={settings.allowEsapBreakGlass}
+              disabled={!canSetPolicy}
               onChange={(v) => toggle("allowEsapBreakGlass", v, "ESAP support break-glass")}
               label="Allow ESAP support to request break-glass access" hint="Off means nobody at ESAP can be granted access to a chart here under any circumstances — including to investigate a fault you have reported."
             />

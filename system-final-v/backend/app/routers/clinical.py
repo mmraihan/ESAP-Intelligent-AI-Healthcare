@@ -396,6 +396,12 @@ def acknowledge(
     enc = _in_scope(actor, _encounter_or_404(encounter_id, tenant_id), grade)
     if enc["state"] not in {"assessed", "acknowledged", "awaiting_cosign"}:
         raise ApiError(409, f"An encounter in state '{enc['state']}' has no assessment to acknowledge.")
+    # QA F9 (29 Nov 2026): a second acknowledge used to succeed silently and
+    # overwrite who signed it off.
+    if enc["state"] == "acknowledged":
+        raise ApiError(409, f"This result was already acknowledged by {enc.get('acknowledgedBy') or 'a clinician'}.")
+    if enc["state"] == "awaiting_cosign" and grade == "cosign":
+        raise ApiError(409, "This result is already acknowledged and is waiting for an attending co-sign.")
 
     who = display_name(actor)
 
@@ -499,10 +505,20 @@ def release_to_patient(
     clinician's written summary; `rawScoreWithheld` is hardcoded true here so no
     caller can opt into sending a probability to a patient.
     """
-    grade = rbac.require(actor, "patient:write")
+    # QA F2 (29 Nov 2026): releasing is a clinician's sign-off to the patient,
+    # so it takes the capability that produces and acknowledges assessments.
+    # patient:write alone let a staff nurse release.
+    rbac.require(actor, "assess:run")
+    grade = rbac.require(actor, "patient:read")
     enc = _in_scope(actor, _encounter_or_404(encounter_id, tenant_id), grade)
-    if enc["state"] not in {"assessed", "acknowledged", "awaiting_cosign", "closed"}:
+    if enc["state"] in {"intake_in_progress", "awaiting_assessment"}:
         raise ApiError(409, "Nothing has been assessed on this encounter yet.")
+    # QA F1: the patient never sees a result no clinician has signed off. A
+    # resident's acknowledgement counts only once an attending has co-signed.
+    if enc["state"] == "awaiting_cosign":
+        raise ApiError(409, "This result is waiting for an attending co-sign. It can be released after the co-sign.")
+    if not enc.get("acknowledgedBy"):
+        raise ApiError(409, "A clinician must acknowledge this result before it is released to the patient.")
 
     doc = {
         "id": f"rr_{uuid.uuid4().hex[:10]}",

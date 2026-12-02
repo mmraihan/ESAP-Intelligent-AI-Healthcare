@@ -189,7 +189,10 @@ def test_resident_acknowledge_requires_cosign(client, auth):
 def test_release_withholds_the_raw_score(client, auth):
     headers = auth("physician")
     encounters = client.get("/api/v1/encounters", headers=headers).json()["encounters"]
-    target = next(e for e in encounters if e["state"] in {"assessed", "acknowledged", "awaiting_cosign"})
+    target = next(e for e in encounters if e["state"] in {"assessed", "acknowledged"})
+    # Release needs a clinician's sign-off first (QA F1, 29 Nov 2026).
+    if target["state"] == "assessed":
+        client.post(f"/api/v1/encounters/{target['id']}/acknowledge", headers=headers, json={})
     r = client.post(f"/api/v1/encounters/{target['id']}/release", headers=headers, json={
         "headline": "Your care team reviewed your admission assessment",
         "plain_language": "The team used a tool that compares your details with past stays.",

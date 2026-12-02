@@ -58,7 +58,7 @@
 
 ## Fix status (developer, 30 Nov 2026)
 
-Fixed locally and tested; **nothing below is live yet**. Website changes go live when the code is committed and pushed. API changes go live when the backend is deployed to the server.
+**All of the fixes below went live on 30 Nov 2026** (commit da221ff). The website was pushed and the backend deployed (server backup `esap-backend-backup-20261130`). On production, `/signup` opens the waitlist, the API refuses sign-up (403) and sends HSTS, and the tab titles are fixed. The G1 records already on production are not changed yet.
 
 | # | Fix | Where | Live when |
 |---|---|---|---|

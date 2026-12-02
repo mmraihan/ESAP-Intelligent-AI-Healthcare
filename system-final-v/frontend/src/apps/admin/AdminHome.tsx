@@ -24,6 +24,8 @@ import {
 type ServiceRequest = {
   id: string; kind: string; label: string; detail: string; ref: string | null;
   status: "open" | "in_progress" | "closed"; urgent: boolean; requestedAt: string; requestedBy: string;
+  /** Whether this caller may mark it handled (QA F4); read-only roles only see it. */
+  canWork?: boolean;
 };
 
 /**
@@ -75,7 +77,7 @@ function RequestInbox({ onToast }: { onToast: (m: string) => void }) {
               </div>
               <div className="row" style={{ gap: 6 }}>
                 {r.kind === "password_reset_request" && can(role, "user:manage") && <Button size="sm" onClick={() => nav("/admin/roster")}>Roster</Button>}
-                <Button size="sm" variant="ghost" icon={<CheckIcon size={13} />} onClick={() => void close(r)}>Handled</Button>
+                {r.canWork !== false && <Button size="sm" variant="ghost" icon={<CheckIcon size={13} />} onClick={() => void close(r)}>Handled</Button>}
               </div>
             </li>
           ))}

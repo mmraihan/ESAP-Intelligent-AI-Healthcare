@@ -29,7 +29,10 @@ SCOPE_PERMISSIONS: dict[str, tuple[str | tuple[str, ...], str]] = {
     "roles": ("user:manage", "user:manage"),
     "global_flags": ("model:admin", "model:admin"),
     "subprocessors": ("tenant:manage", "tenant:create"),
-    "plan_catalog": ("billing:view", "tenant:create"),
+    # QA F17 (29 Nov 2026): billing:view let a patient read the catalogue and its
+    # pilot price overrides. Plans are shown to buyers through /billing and
+    # /catalog; the raw catalogue document is for the ops console.
+    "plan_catalog": ("tenant:create", "tenant:create"),
     "patient_prefs": ("patient:read", "patient:read"),
 }
 
@@ -40,6 +43,44 @@ class SettingsPatch(BaseModel):
     patch: dict = Field(default_factory=dict)
     #: Required when changing a platform-wide flag — it affects every hospital.
     reason: str | None = Field(None, max_length=400)
+
+
+#: QA H1 (2 Dec 2026): `org` keys that change clinical safety or chart access.
+#: `tenant:manage` is also held by the IT Admin, so these are reserved to the
+#: Hospital Admin, the same boundary as mapping a title to a clinical role.
+CLINICAL_POLICY_KEYS = frozenset({
+    "requireResidentCosign", "breakGlassSecondApprover", "allowEsapBreakGlass",
+    "allowScopeDelegation", "nursesSeeRiskSummaries",
+})
+CLINICAL_POLICY_ROLES = frozenset({"tenant_owner", "super_admin"})
+
+#: Scopes whose top-level keys are open-ended, so a new key is not a typo.
+_OPEN_SCOPES = {"global_flags", "plan_catalog"}
+
+
+def _validate_patch(scope: str, patch: dict) -> None:
+    """Refuse a malformed change with 422 instead of storing it or crashing.
+
+    QA F11 (29 Nov 2026): unknown keys were stored; F10: a role mapping that
+    was not an object raised a 500.
+    """
+    if scope not in _OPEN_SCOPES:
+        unknown = sorted(set(patch) - set(settings_store.DEFAULTS[scope]))
+        if unknown:
+            raise ApiError(422, f"Unknown setting(s) for '{scope}': {', '.join(unknown)}.",
+                           detail={"unknown": unknown})
+    if scope == "roles" and "titleMap" in patch and patch["titleMap"] is not None:
+        title_map = patch["titleMap"]
+        if not isinstance(title_map, dict):
+            raise ApiError(422, "titleMap must map each job title to {role, scope}.")
+        known_roles = rbac.roles()
+        for title, mapping in title_map.items():
+            if mapping is None:
+                continue  # removes that title
+            if not isinstance(mapping, dict) or not isinstance(mapping.get("role"), str):
+                raise ApiError(422, f"The mapping for '{title}' must be {{role, scope}}.")
+            if known_roles and mapping["role"] not in known_roles:
+                raise ApiError(422, f"Unknown role '{mapping['role']}' for '{title}'.")
 
 
 def _check(scope: str, actor: Actor, write: bool) -> None:
@@ -87,8 +128,14 @@ def write_settings(
     _check(scope, actor, write=True)
     if scope == "patient_prefs" and actor.role != "patient":
         raise ApiError(403, "Patient preferences belong to the patient's own account.")
+    _validate_patch(scope, body.patch)
     if scope in settings_store.PLATFORM_SCOPES and not (body.reason or "").strip():
         raise ApiError(400, "A platform-wide change requires a written reason.")
+    if scope == "org" and actor.role not in CLINICAL_POLICY_ROLES:
+        reserved = sorted(CLINICAL_POLICY_KEYS & set(body.patch))
+        if reserved:
+            raise ApiError(403, "Clinical safety policies are changed by the Hospital Admin only.",
+                           detail={"reserved": reserved})
     if scope == "roles" and actor.role not in ("tenant_owner", "super_admin"):
         # "roles" holds the job-title → ESAP-role auto-provisioning map (§11.4.5).
         # `user:manage` alone (the scope's write permission, held by IT Admin at
@@ -96,7 +143,7 @@ def write_settings(
         # open a chart the moment SSO/SCIM provisioning starts consuming it —
         # same tenant_owner-only boundary as an invite or a roster role change.
         for mapping in (body.patch.get("titleMap") or {}).values():
-            if rbac.roles().get(mapping.get("role"), {}).get("surface") == "clinician":
+            if mapping and rbac.roles().get(mapping.get("role"), {}).get("surface") == "clinician":
                 raise ApiError(403, "Mapping a job title to a clinical role is reserved to the Hospital Admin.")
 
     key = actor.user_id if scope == "patient_prefs" else tenant_id

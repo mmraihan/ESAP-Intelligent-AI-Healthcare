@@ -46,6 +46,9 @@ export function AdminRoles() {
   // mapping is a standing rule that will hand a role to anyone matching a
   // title, so it must not be a side door to granting clinical access (§4.6).
   const canGrantRoles = sessionRole === "tenant_owner";
+  // QA H1 (2 Dec 2026): the tenant policy switches change clinical safety, so
+  // only the Hospital Admin changes them; the server refuses anyone else.
+  const canSetPolicy = sessionRole === "tenant_owner" || sessionRole === "super_admin";
   const mappableRoles = canGrantRoles ? [...CLINICAL_ROLES, ...ADMIN_ROLES] : ADMIN_ROLES;
   const [set, setSet] = useState<"clinical" | "admin">("clinical");
   const [mapOpen, setMapOpen] = useState(false);
@@ -169,27 +172,31 @@ export function AdminRoles() {
         </Card>
 
         <div className="stack" style={{ gap: 16 }}>
-          <Card title="Tenant policy" subtitle="Rules that change how roles behave here">
+          <Card title="Tenant policy" subtitle={canSetPolicy ? "Rules that change how roles behave here" : "Rules that change how roles behave here. Only the Hospital Admin can change them."}>
             <Toggle
               checked={policy.requireResidentCosign}
+              disabled={!canSetPolicy}
               onChange={(v) => void savePolicy({ requireResidentCosign: v }, v ? "Resident co-sign required" : "Resident co-sign no longer required").then(setToast)}
               label="Require attending co-sign on resident acknowledgements"
               hint="Teaching hospitals turn this on. A resident's review is recorded immediately and routes to the named attending to close. Community hospitals without a residency programme leave it off."
             />
             <Toggle
               checked={policy.breakGlassSecondApprover}
+              disabled={!canSetPolicy}
               onChange={(v) => void savePolicy({ breakGlassSecondApprover: v }, v ? "Break-glass needs a second approver" : "Break-glass is now self-service").then(setToast)}
               label="Break-glass requires a second approver"
               hint="An emergency access request must be approved by another clinician before it grants. Turning this off makes break-glass self-service, which some emergency departments require."
             />
             <Toggle
               checked={policy.allowScopeDelegation}
+              disabled={!canSetPolicy}
               onChange={(v) => void savePolicy({ allowScopeDelegation: v }, v ? "Scope delegation allowed" : "Scope delegation turned off").then(setToast)}
               label="Allow delegation of clinical scope"
               hint="Lets a physician hand their patient roster to a covering peer for a defined window, without an administrator involved."
             />
             <Toggle
               checked={policy.nursesSeeRiskSummaries}
+              disabled={!canSetPolicy}
               onChange={(v) => void savePolicy({ nursesSeeRiskSummaries: v }, v ? "Nurses can see risk summaries" : "Nurses restricted to intake surfaces").then(setToast)}
               label="Nurses may see risk summaries"
               hint="Off restricts nursing roles to the intake surfaces only. Most sites leave it on — a charge nurse who cannot see the roster cannot use it to allocate staff."

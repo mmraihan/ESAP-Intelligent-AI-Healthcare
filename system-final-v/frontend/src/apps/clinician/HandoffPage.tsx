@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ALL_UNITS, ENCOUNTERS } from "@/mock/db";
 import { ago, dateTimeLabel, pct } from "@/lib/format";
 import { useSession } from "@/lib/session";
+import { can } from "@/lib/rbac";
 import { myUnitId } from "@/lib/scope";
 import { Banner, Button, Card, PageHeader, Select, StatTile, TextArea, cx } from "@/components/ui/primitives";
 import { AssistiveLine } from "@/components/ui/domain";
@@ -24,7 +25,9 @@ type Handoff = {
 };
 
 export function HandoffPage() {
-  const { name } = useSession();
+  const { name, role } = useSession();
+  // QA F5 (29 Nov 2026): the export needs export:phi, which a charge nurse does not hold.
+  const canExport = can(role, "export:phi");
   const [unitId, setUnitId] = useState(() => myUnitId() ?? ALL_UNITS[0]?.id ?? "");
   const [toast, setToast] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -93,7 +96,7 @@ export function HandoffPage() {
         lede={`${unit.name} · prepared by ${name} · ${dateTimeLabel(new Date().toISOString())}`}
         actions={
           <>
-            <Button icon={<DownloadIcon size={15} />} onClick={() => void requestExport("handoff", "Shift handover export", { notes }).then(setToast)}>Export</Button>
+            {canExport && <Button icon={<DownloadIcon size={15} />} onClick={() => void requestExport("handoff", "Shift handover export", { notes }).then(setToast)}>Export</Button>}
             <Button variant="primary" icon={<SendIcon size={15} />} disabled={sending || rows.length === 0} onClick={() => void send()}>{sending ? "Sending…" : "Send to next shift"}</Button>
           </>
         }

@@ -114,9 +114,16 @@ DEFAULTS: dict[str, dict] = {
 
 
 def _merge(base: dict, over: dict) -> dict:
-    """Deep-merge `over` onto a copy of `base` (dicts recurse, others replace)."""
+    """Deep-merge `over` onto a copy of `base` (dicts recurse, others replace).
+
+    A None in `over` removes the key, so the setting falls back to its default
+    (QA F11, 29 Nov 2026: a null used to be stored as null for good).
+    """
     out = dict(base)
     for key, value in over.items():
+        if value is None:
+            out.pop(key, None)
+            continue
         if isinstance(value, dict) and isinstance(out.get(key), dict):
             out[key] = _merge(out[key], value)
         else:

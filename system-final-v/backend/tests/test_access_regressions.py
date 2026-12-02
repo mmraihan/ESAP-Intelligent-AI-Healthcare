@@ -168,6 +168,9 @@ def test_release_never_lands_in_another_patients_portal(client, auth):
     target = next(e for e in client.get("/api/v1/encounters", headers=auth("physician")).json()["encounters"]
                   if e["state"] in {"assessed", "acknowledged", "awaiting_cosign"}
                   and e["id"] not in linked)
+    # Release needs a clinician's sign-off first (QA F1, 29 Nov 2026).
+    if target["state"] == "assessed":
+        client.post(f"/api/v1/encounters/{target['id']}/acknowledge", headers=auth("physician"), json={})
     r = client.post(f"/api/v1/encounters/{target['id']}/release", headers=auth("physician"),
                     json=CASE_TEXT)
     assert r.status_code in (200, 201)

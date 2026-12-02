@@ -62,8 +62,16 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+# QA F14 (29 Nov 2026): /docs and /openapi.json listed every route to anyone.
+# They stay on for local development; a deployment served over https
+# (ESAP_COOKIE_SECURE) turns them off unless ESAP_API_DOCS=1.
+_API_DOCS = os.environ.get("ESAP_API_DOCS", "").strip().lower() in {"1", "true", "yes"} or not settings().cookie_secure
+
 app = FastAPI(
     lifespan=lifespan,
+    docs_url="/docs" if _API_DOCS else None,
+    redoc_url="/redoc" if _API_DOCS else None,
+    openapi_url="/openapi.json" if _API_DOCS else None,
     title="Rasdiya — API",
     version="1.0.0",
     description=(

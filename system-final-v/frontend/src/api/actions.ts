@@ -16,7 +16,8 @@ import { SOURCE } from "@/mock/db";
 import { hydrateFromApi } from "./bootstrap";
 
 export const OFFLINE_NOTICE =
-  "Not saved — the API is not reachable, so this demo is running on the bundled dataset.";
+  // QA F13 (29 Nov 2026): there is no bundled dataset any more; say what happened.
+  "Not saved — the server could not be reached. Check your connection and try again.";
 
 export function isLive(): boolean {
   return SOURCE.current.kind === "api";

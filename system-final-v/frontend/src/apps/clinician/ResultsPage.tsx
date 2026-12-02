@@ -133,7 +133,11 @@ export function ResultsPage({ readOnly }: { readOnly?: boolean }) {
       () => `Summary released to ${enc.patient.name}'s portal — logged as result.release`,
     ).then(setToast);
   }
-  const canRelease = canAck && assessed;
+  // QA F1/F2 (29 Nov 2026): only a clinician releases, and only a result a
+  // clinician has signed off (a resident's needs the attending co-sign first).
+  // The server enforces the same rule.
+  const signedOff = Boolean(enc.acknowledgedBy) && enc.state !== "awaiting_cosign";
+  const canRelease = canAck && assessed && signedOff;
 
   return (
     <>
@@ -276,7 +280,8 @@ export function ResultsPage({ readOnly }: { readOnly?: boolean }) {
             canAcknowledge={canAck}
             requiresCosign={needsCosign}
             onAcknowledge={(note) => void acknowledge(note)}
-            onEscalate={() => void act(() => api.post(`/api/v1/encounters/${enc.id}/escalate`, { to: "Attending on call", reason: "Escalated from the results review", urgency: "urgent" }), () => "Escalated to the attending on call").then(setToast)}
+            // QA F3a (2 Dec 2026): the auditor reviews only; the server refuses escalation (F3).
+            onEscalate={role === "auditor" ? undefined : () => void act(() => api.post(`/api/v1/encounters/${enc.id}/escalate`, { to: "Attending on call", reason: "Escalated from the results review", urgency: "urgent" }), () => "Escalated to the attending on call").then(setToast)}
           />
         </>
       )}

@@ -207,7 +207,14 @@ def billing_status(actor: Actor = Depends(current_actor)):
 @router.get("/billing/checkout/{checkout_id}")
 def checkout_status(checkout_id: str, actor: Actor = Depends(current_actor)):
     """Where a checkout stands, for the success page. Only the buyer may ask."""
-    checkout = _polar("GET", f"/v1/checkouts/{checkout_id}")
+    try:
+        checkout = _polar("GET", f"/v1/checkouts/{checkout_id}")
+    except ApiError as exc:
+        # QA F12 (29 Nov 2026): Polar answers an unknown id with 404/422, which
+        # came back as 502 "the payment provider refused the request".
+        if (exc.detail or {}).get("polar_status") in (400, 404, 422):
+            raise ApiError(404, "No such checkout.") from exc
+        raise
     meta = checkout.get("metadata") or {}
     if meta.get("esap_user_id") != actor.user_id and meta.get("esap_owner_id") != actor.tenant_id:
         raise ApiError(404, "No such checkout.")

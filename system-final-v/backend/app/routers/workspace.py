@@ -173,7 +173,9 @@ def _outcome(resp: dict, key: str) -> tuple[str, str]:
     if not result:
         why = out.get("error") or out.get("reason") or "no result was returned"
         return f"{model_id} produced no estimate for this admission: {why}.", source
-    text = (f"The {label.lower()} estimate is {_pct(result['probability'])}, around the "
+    # QA F16 (29 Nov 2026): "The icu admission estimate" — lower only a plain word.
+    lead = label if label[:2].isupper() else label[:1].lower() + label[1:]
+    text = (f"The {lead} estimate is {_pct(result['probability'])}, around the "
             f"{result['population_percentile']}th percentile of admissions. It covers {covers}.")
     drivers = _drivers(out.get("explanation"))
     if drivers:

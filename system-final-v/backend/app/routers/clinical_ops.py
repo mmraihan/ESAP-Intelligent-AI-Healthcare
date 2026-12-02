@@ -275,6 +275,10 @@ def record_vitals(
     """
     grade = rbac.require(actor, "patient:write")
     enc = _in_scope(actor, _encounter_or_404(encounter_id, tenant_id), grade)
+    # QA F8 (29 Nov 2026): a closed encounter took new readings, still filed as
+    # admission-time values.
+    if enc.get("state") == "closed":
+        raise ApiError(409, "This encounter is closed. Vitals cannot be added to a closed encounter.")
 
     values = body.model_dump(exclude={"at_t0", "note", "labs"})
     if all(v is None for v in values.values()) and not body.labs:
@@ -333,7 +337,7 @@ def escalate(
     named person was asked to look, with a reason and a time. Nothing about
     the assessment changes.
     """
-    grade = rbac.require(actor, "patient:read")
+    grade = rbac.require_care_team(actor)
     enc = _in_scope(actor, _encounter_or_404(encounter_id, tenant_id), grade)
     if body.urgency not in {"routine", "urgent", "immediate"}:
         raise ApiError(422, "urgency must be routine, urgent or immediate.")
@@ -380,7 +384,7 @@ def create_task(
     actor: Actor = Depends(current_actor),
     tenant_id: str = Depends(tenant_scope),
 ):
-    grade = rbac.require(actor, "patient:read")
+    grade = rbac.require_care_team(actor)
     if body.encounter_id:
         _in_scope(actor, _encounter_or_404(body.encounter_id, tenant_id), grade)
 
@@ -401,7 +405,7 @@ def complete_task(
     done: bool = Query(True),
 ):
     """Tick or untick a task. Who ticked it and when is kept either way."""
-    grade = rbac.require(actor, "patient:read")
+    grade = rbac.require_care_team(actor)
     task = db.one_doc("SELECT doc FROM tasks WHERE id=? AND tenant_id=?", (task_id, tenant_id))
     if task is None:
         raise ApiError(404, "No such task.")

@@ -89,3 +89,18 @@ def require(actor, perm: str) -> Grade:
             detail={"permission": perm, "grade": g, "requires": "elevation"},
         )
     return g
+
+
+#: Roles whose chart access is for review only (QA F3, 29 Nov 2026). The QI
+#: auditor reads charts to audit them; acting on a patient (escalating to the
+#: attending, adding or ticking a care task) is for the care team.
+READ_ONLY_CLINICAL_ROLES = frozenset({"auditor"})
+
+
+def require_care_team(actor) -> Grade:
+    """`patient:read`, plus not a review-only role: the bar for care actions."""
+    g = require(actor, "patient:read")
+    if actor.role in READ_ONLY_CLINICAL_ROLES:
+        raise ApiError(403, "This role can review charts but cannot act on a patient.",
+                       detail={"permission": "patient:read", "read_only": True})
+    return g

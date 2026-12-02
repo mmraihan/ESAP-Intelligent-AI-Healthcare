@@ -205,7 +205,31 @@ def list_requests(
         params.append(kind)
     sql += " ORDER BY created_at DESC LIMIT ?"
     params.append(limit)
-    return {"requests": db.docs(sql, params)}
+    # `canWork` lets the screen hide "Handled" from roles that only read the queue.
+    return {"requests": [{**r, "canWork": can_work(actor, r)} for r in db.docs(sql, params)]}
+
+
+#: QA F4 (29 Nov 2026): reading a tenant's queue (audit:view, tenant:manage) is
+#: not the same as working it. Only the Hospital Admin works the whole queue;
+#: the Privacy Officer also works the data-rights requests, and whoever manages
+#: users works password-reset requests. The QI auditor only reads.
+DATA_RIGHTS_KINDS = frozenset({"record_correction", "record_request", "account_closure"})
+
+
+def can_work(actor: Actor, row: dict) -> bool:
+    """May this caller change the status of this request?"""
+    kind = KINDS.get(row.get("kind", ""))
+    if kind is not None and kind.platform:
+        return actor.is_platform
+    if row.get("tenantId") != actor.tenant_id:
+        return False
+    if actor.role == "tenant_owner":
+        return True
+    if row.get("kind") == "password_reset_request":
+        return rbac.can(actor.role, "user:manage")
+    if row.get("kind") in DATA_RIGHTS_KINDS:
+        return actor.role == "privacy_officer"
+    return False
 
 
 class StatusChange(BaseModel):
@@ -220,8 +244,7 @@ def set_status(request_id: str, body: StatusChange, request: Request,
                actor: Actor = Depends(current_actor)):
     """Work a request: open -> in_progress -> closed.
 
-    Whoever may read a tenant's queue may work it; platform staff work the
-    platform kinds. The requester cannot close their own request, so "handled"
+    See `can_work` for who may; platform staff work the platform kinds. The requester cannot close their own request, so "handled"
     always means someone other than the person who asked looked at it.
     """
     if body.status not in {"open", "in_progress", "closed"}:
@@ -230,12 +253,7 @@ def set_status(request_id: str, body: StatusChange, request: Request,
     if row is None:
         raise ApiError(404, "No such request.")
     kind = KINDS.get(row["kind"])
-    if kind is not None and kind.platform:
-        allowed = actor.is_platform
-    else:
-        allowed = row.get("tenantId") == actor.tenant_id and (
-            rbac.can(actor.role, "tenant:manage") or rbac.can(actor.role, "audit:view"))
-    if not allowed:
+    if not can_work(actor, row):
         raise ApiError(403, "This request is not in a queue you work.")
 
     history = [*row.get("history", []), {"at": iso(utcnow()), "by": display_name(actor),
