@@ -1908,3 +1908,10 @@ html[lang="ar"] .brand-words span { letter-spacing: 0; text-transform: none; }
   .demo-badge-full { display: none; }
   .demo-badge-short { display: inline; }
 }
+
+/* Company credit in every product footer (components/shell/PoweredBy.tsx). */
+.powered-by { display: inline-flex; align-items: center; min-height: 24px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--text-muted); text-decoration: none; }
+.powered-by:hover, .powered-by:focus-visible { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.rail-foot .powered-by { justify-content: center; padding: 2px 0 4px; font-size: 11px; }
+.auth-aside-foot p { margin: 0; }
+.auth-aside-foot .powered-by { margin-top: 8px; }

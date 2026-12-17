@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { LanguageToggle, t } from "@/i18n";
 import { BrandMark } from "@/components/shell/AppShell";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { PoweredBy } from "@/components/shell/PoweredBy";
 import { HeartMonitor } from "@/components/ui/HeartMonitor";
 import { BedIcon, HeartPulseIcon, InfoIcon, RefreshIcon } from "@/components/ui/icons";
 
@@ -71,7 +72,10 @@ export function AuthLayout({ variant, children }: { variant: "signin" | "signup"
             <div className="auth-rise" style={{ "--i": 3 } as CSSProperties}><AuthPreview /></div>
           </div>
 
-          <p className="auth-aside-foot">{t("Decision support, not diagnosis. A clinician reviews every estimate.")}</p>
+          <div className="auth-aside-foot">
+            <p>{t("Decision support, not diagnosis. A clinician reviews every estimate.")}</p>
+            <PoweredBy />
+          </div>
         </div>
       </aside>
 

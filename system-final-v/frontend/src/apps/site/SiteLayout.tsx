@@ -15,6 +15,7 @@ import { cx } from "@/components/ui/primitives";
 import { LanguageToggle, t } from "@/i18n";
 import { SIGNUP_OPEN, SIGNUP_PATH } from "@/lib/signup";
 import { useSession } from "@/lib/session";
+import { PoweredBy } from "@/components/shell/PoweredBy";
 import { MenuIcon, XIcon } from "@/components/ui/icons";
 import "@/styles/site-art.css";
 
@@ -154,6 +155,7 @@ export function SiteFooter() {
           <span className="pub-foot-legal">
             <Link to="/privacy">{t("Privacy")}</Link>
             <Link to="/terms">{t("Terms")}</Link>
+            <PoweredBy />
           </span>
         </div>
       </div>

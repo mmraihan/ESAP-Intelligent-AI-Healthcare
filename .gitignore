@@ -22,3 +22,19 @@ additional-files/dataset-configuration-procedure.md
 additional-files/zero-to-everything-roadmap.md
 additional-files/adding-a-new-dataset-and-roadmap.md
 .gstack/
+
+# User guide + training videos: PDF, screenshots and build sources live outside the repo; never commit them if copied in
+Rasdiya-User-Guide/
+Rasdiya-Training-Videos/
+**/Rasdiya-User-Guide/
+**/Rasdiya-Training-Videos/
+**/user-guide/shots/
+**/user-guide/img/
+Rasdiya User Guide*.pdf
+Rasdiya Training*.mp4
+
+# Product page / video working files (already-committed assets stay tracked)
+additional-files/esap-website-product-page/
+
+# Internal demo/QA walkthrough (lists shared demo credentials)
+system-final-v/DEMO_WALKTHROUGH.md

@@ -10,6 +10,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ROLES, can } from "@/lib/rbac";
 import { useSession } from "@/lib/session";
+import { PoweredBy } from "@/components/shell/PoweredBy";
 import { TENANTS } from "@/mock/db";
 import { initials } from "@/lib/format";
 import { AssistiveLine, PlaceholderModelBanner, RoleBadge, DemoBadge } from "@/components/ui/domain";
@@ -249,6 +250,7 @@ export function AppShell({
               </NavLink>
             )}
             <AssistiveLine compact />
+            <PoweredBy />
           </div>
         </nav>
 

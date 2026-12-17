@@ -967,6 +967,7 @@ export const AR: Record<string, string> = {
   "Choose one of the two options to continue.": "اختر أحد الخيارين للمتابعة.",
   "Enter your work email and password to sign in.": "أدخل بريد العمل الإلكتروني وكلمة المرور لتسجيل الدخول.",
   "Decision support, not diagnosis. A clinician reviews every estimate.": "دعم للقرار، وليس تشخيصًا. يراجع طبيبٌ كل تقدير.",
+  "Powered by": "مدعوم من",
   "Internal · demonstration build": "داخلي · نسخة عرض تجريبية",
   "Sign in as any role": "سجّل الدخول بأي دور",
   "Every account here is synthetic. Pick a role to open its home screen with seeded data.":
